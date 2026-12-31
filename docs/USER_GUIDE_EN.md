@@ -26,7 +26,7 @@ macOS has no access limited to the Dock, hence these warnings. mDOCK uses this a
 | **Drawers** | you have many apps, or forgot a name. Point at a theme and its apps appear with what they do. |
 | **Blocks** | you want to see everything at once. Each theme has its block. |
 | **Arc** | you know the gesture. Aim at a theme around the Dock, then the app behind it. Ten apps per theme at most; beyond that, the nine you open most and a "…" button to the drawer. |
-| **Grid** | the folder is small. Subfolders open in the same panel. |
+| **Grid** | the folder is small. Subfolders come first and open in the same panel; apps follow, then files by type. |
 
 The three buttons at the top right of the panel switch views. mDOCK remembers the choice for that folder.
 

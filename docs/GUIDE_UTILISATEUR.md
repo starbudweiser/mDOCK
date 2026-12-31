@@ -26,7 +26,7 @@ macOS ne propose pas d'accès limité au Dock, d'où ces avertissements. mDOCK s
 | **Tiroirs** | vous avez beaucoup d'applis, ou oublié un nom. Survolez un thème, ses applis s'affichent avec ce qu'elles font. |
 | **Quartiers** | vous voulez tout voir d'un coup. Chaque thème a son bloc. |
 | **Arc** | vous connaissez le geste. Visez un thème autour du Dock, puis l'appli derrière. Dix applis par thème au plus ; au-delà, les neuf plus ouvertes et un bouton « … » vers le tiroir. |
-| **Grille** | le dossier est petit. Les sous-dossiers s'ouvrent dans le même panneau. |
+| **Grille** | le dossier est petit. Les sous-dossiers viennent en premier et s'ouvrent dans le même panneau ; suivent les applis, puis les fichiers par type. |
 
 Les trois boutons en haut à droite du panneau changent de vue. mDOCK retient le choix pour ce dossier.
 

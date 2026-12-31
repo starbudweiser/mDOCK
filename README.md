@@ -19,7 +19,7 @@ Apple's Dock stays in place. When you click a folder of apps in it, mDOCK opens 
 - **Drawers**: themes on the left, apps on the right with what each one is for. Used for folders with more than 24 apps.
 - **Blocks**: every app at once, one block per theme.
 - **Arc**: themes in a half circle around the Dock, apps behind them. Needs a Dock at the bottom of the screen.
-- **Grid**: a plain grid for small folders, with subfolders you can enter.
+- **Grid**: a plain grid for small folders, with subfolders you can enter. Folders come first, then apps, then files by type.
 
 Type to search by name or by use: "silence" finds the app that removes silences. Hold a file over a Dock folder and only the apps that can open it stay lit.
 
@@ -57,7 +57,7 @@ mDOCK ouvre les dossiers du Dock rangés par thème. Le Dock d'Apple reste en pl
 - **Tiroirs** : les thèmes à gauche, les applis à droite avec ce qu'elles font. C'est la vue des dossiers de plus de 24 applis.
 - **Quartiers** : toutes les applis d'un coup, un bloc par thème.
 - **Arc** : les thèmes en demi-cercle autour du Dock, les applis derrière. Il faut un Dock en bas de l'écran.
-- **Grille** : une simple grille pour les petits dossiers, sous-dossiers compris.
+- **Grille** : une simple grille pour les petits dossiers, sous-dossiers compris. Les dossiers viennent d'abord, puis les applis, puis les fichiers par type.
 
 Tapez un nom ou un usage pour chercher. Tenez un fichier au-dessus d'un dossier du Dock : seules les applis capables de l'ouvrir restent éclairées.
 

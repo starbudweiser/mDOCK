@@ -63,6 +63,9 @@ enum SelfTest {
 
         // Réglages
         let part = try? JSONDecoder().decode(Config.self, from: Data(##"{"enabled":false,"theme":"inconnu","folders":{"/a":"arc","/b":"spirale"},"textScale":9,"zoom":-3}"##.utf8))
+        func thing(_ n: String, _ k: Item.Kind) -> Item { Item(key: n, name: n, path: "/" + n, target: URL(fileURLWithPath: "/" + n), kind: k, theme: "other", note: "", changed: 0, documents: [], extensions: []) }
+        let mixed = [thing("Zèbre.txt", .file), thing("tiime", .app), thing("Lot 10", .folder), thing("Notes.pdf", .file), thing("été", .app), thing("Lot 2", .folder), thing("archives", .folder), thing("Bilan.txt", .file), thing("LAYA", .app)]
+        check("tri : dossiers, applis, fichiers par type", mixed.sorted(by: Catalog.before).map(\.name) == ["archives", "Lot 2", "Lot 10", "été", "LAYA", "tiime", "Notes.pdf", "Bilan.txt", "Zèbre.txt"])
         check("réglages partiels ou abîmés", part?.enabled == false && part?.theme == .auto && part?.folders == ["/a": .arc] && part?.textScale == 1 && part?.zoom == 1 && part?.effects == true)
         check("réglages aller-retour", (try? JSONDecoder().decode(Config.self, from: JSONEncoder().encode(c))) == c)
         check("textes complets : \(L.problems())", L.problems().isEmpty)

@@ -35,7 +35,17 @@ final class Catalog {
     func items(in folder: String, _ c: Config) -> [Item] {
         let fm = FileManager.default, root = URL(fileURLWithPath: folder)
         let urls = (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: [.isAliasFileKey, .isDirectoryKey, .isSymbolicLinkKey], options: .skipsHiddenFiles)) ?? []
-        return urls.compactMap { item($0, c) }.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        return urls.compactMap { item($0, c) }.sorted(by: Self.before)
+    }
+    /// Dossiers, puis applis, puis fichiers groupés par extension ; par nom dans chaque groupe, comme le Finder (« 2 » avant « 10 »).
+    static func before(_ a: Item, _ b: Item) -> Bool {
+        func rank(_ i: Item) -> Int { switch i.kind { case .folder: 0; case .app: 1; case .file: 2 } }
+        if a.kind != b.kind { return rank(a) < rank(b) }
+        if a.kind == .file {
+            let x = a.target.pathExtension.lowercased(), y = b.target.pathExtension.lowercased()
+            if x != y { return x < y }
+        }
+        return a.name.localizedStandardCompare(b.name) == .orderedAscending
     }
 
     private func item(_ url: URL, _ c: Config) -> Item? {
