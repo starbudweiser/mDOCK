@@ -56,6 +56,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             guard let id = (n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier else { return }
             MainActor.assumeIsolated { Model.shared.noteLaunch(id) }
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--smooth"), i + 2 < CommandLine.arguments.count {
+            Socle.brand(Brand.name, color: Brand.color); DispatchQueue.main.async { Trial.smooth(CommandLine.arguments[i + 1], CommandLine.arguments[i + 2]) }; return
+        }
         let m = Model.shared
         m.preview = true; m.config = Config.load(); m.usage = Usage.load(); m.preview = false
         L.force(m.config.language); Fonts.apply(m.config.legibleFont)

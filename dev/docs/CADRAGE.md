@@ -51,7 +51,16 @@ Dock déplacé pour de vrai (`dev/tools/dock_cote.swift`, vrais clics, Dock et p
 | masqué, en bas | 110 ms | oui |
 | masqué, à gauche | 104 ms | oui |
 
-Pas encore vérifié en conditions réelles : Dock masqué à droite (le geste simulé ne le fait pas sortir du bord ; le placement est couvert par `--selftest`), Dock au-dessus d'une appli en plein écran, images par seconde à 240 Hz.
+Pas encore vérifié en conditions réelles : Dock masqué à droite (le geste simulé ne le fait pas sortir du bord ; le placement est couvert par `--selftest`), Dock au-dessus d'une appli en plein écran.
+
+Fluidité (`dev/tools/fluidite.swift` : images réellement affichées pendant les 250 premières ms de chaque animation, Mac occupé par d'autres sessions) :
+
+| Écran | Témoin (rectangle animé) | mDOCK |
+| --- | --- | --- |
+| BenQ, 60 Hz | 98 % | 100 %, sauf le premier passage en Quartiers : 96 %, un écart de 50 ms |
+| Legion, 240 Hz | 70 à 85 % | ouverture, tiroirs, vues, fermeture : 71 à 82 % ; recherche : 66 à 72 % |
+
+À 240 Hz, l'écart médian est de 4,17 ms, le plus long de 8 à 21 ms. Le témoin perd presque autant d'images : la limite vient surtout du système et de la capture, pas de mDOCK. Les masques arrondis des éléments ont été retirés ; seule la recherche y a gagné (de 62 à 70 % environ).
 
 Objectifs de départ :
 

@@ -62,7 +62,11 @@ enum Motion {
         let r = hypot(max(p.x, v.bounds.width - p.x), max(p.y, v.bounds.height - p.y)), dot = CALayer()
         dot.frame = CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r); dot.cornerRadius = r; dot.backgroundColor = color.cgColor
         l.insertSublayer(dot, at: 0)
+        // L'élément n'est découpé que le temps de l'onde.
+        l.masksToBounds = true
+        CATransaction.begin(); CATransaction.setCompletionBlock { [weak l] in l?.masksToBounds = false; dot.removeFromSuperlayer() }
         dot.add(basic("transform.scale", 0.01, 1, 0.44, CAMediaTimingFunction(name: .easeOut)), forKey: "encre")
+        CATransaction.commit()
     }
     /// focus-contextuel : ce qui ne répond pas à la recherche s'estompe (260 ms). Sans effets, l'estompage reste, sans fondu : il porte l'information.
     static func dim(_ views: [NSView], _ isDim: (NSView) -> Bool) {

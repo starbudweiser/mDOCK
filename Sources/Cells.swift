@@ -12,7 +12,8 @@ class Cell: NSView {
     init(_ frame: CGRect, _ look: Look, _ item: Item?) {
         self.look = look; self.item = item
         super.init(frame: frame)
-        wantsLayer = true; layer?.cornerRadius = look.rTile; layer?.masksToBounds = true
+        // Ni masque ni opacité de groupe : à 240 Hz, la carte graphique les recalculerait pour chaque élément à chaque image.
+        wantsLayer = true; layer?.cornerRadius = look.rTile; layer?.allowsGroupOpacity = false
         setAccessibilityElement(true); setAccessibilityRole(.button)
     }
     required init?(coder: NSCoder) { fatalError() }

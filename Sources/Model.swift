@@ -79,8 +79,9 @@ final class Model: ObservableObject {
         let c = config, paths = folders.filter { kind(for: $0) != .apple && $0.apps > 0 }.map(\.path), scales = Set(NSScreen.screens.map(\.backingScaleFactor)), z = CGFloat(c.zoom)
         let kinds = Dictionary(folders.map { ($0.path, kind(for: $0)) }, uniquingKeysWith: { a, _ in a })
         for p in paths { for i in Catalog.shared.items(in: p, c) { Self.icons.async {
-            let size: CGFloat = switch kinds[p] { case .drawers: 28; case .blocks: 40; case .arc: 42; default: 52 }
-            for s in scales { _ = Icons.shared.image(i.path, points: (size * z).rounded(), scale: s, stamp: i.changed) }
+            // Les trois vues à thèmes sont prêtes d'avance : changer de vue n'attend pas les icônes.
+            let sizes: [CGFloat] = switch kinds[p] { case .drawers, .blocks, .arc: [28, 40, 42]; default: [52] }
+            for s in scales { for size in sizes { _ = Icons.shared.image(i.path, points: (size * z).rounded(), scale: s, stamp: i.changed) } }
         } } }
     }
 

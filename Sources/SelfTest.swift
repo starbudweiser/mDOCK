@@ -247,6 +247,29 @@ enum Capture {
 /// `--open <dossier>` : ouvre le panneau d'un dossier du Dock sans clic. Avec MDOCK_CYCLE=n, l'ouvre et le ferme n fois en notant la mémoire.
 @MainActor
 enum Trial {
+    /// `--smooth <dossier> <x,y,l,h>` : joue les animations d'un dossier depuis une icône imaginaire (repère global, haut gauche), sans clavier
+    /// ni clic, et note le début et la durée de chacune (temps système). Mesuré de l'extérieur par dev/tools/fluidite.swift.
+    static func smooth(_ path: String, _ at: String) {
+        let n = at.split(separator: ",").compactMap { Double($0) }, m = Model.shared, p = PanelController.shared
+        guard n.count == 4 else { exit(1) }
+        m.preview = true; m.config = Config(); m.config.folders[path] = .drawers; m.applyTheme()
+        let f = DockFolder(name: (path as NSString).lastPathComponent, path: path, frame: CGRect(x: n[0], y: n[1], width: n[2], height: n[3]))
+        func wait(_ s: Double) { RunLoop.main.run(until: Date().addingTimeInterval(s)) }
+        func play(_ name: String, _ length: Double, _ act: () -> Void) { let t = CACurrentMediaTime(); act(); CATransaction.flush(); let set = CACurrentMediaTime(); print(String(format: "%@ %.6f %.6f %.1f", name, t, set + length, (set - t) * 1000)); wait(length + 0.45) }
+        wait(1)
+        for _ in 0..<4 {
+            play("ouverture", 0.62) { p.open(f, drag: true) }
+            play("tiroir", 0.62) { p.board?.doCommand(by: #selector(NSResponder.moveRight(_:))) }
+            play("tiroir", 0.62) { p.board?.doCommand(by: #selector(NSResponder.moveRight(_:))) }
+            play("quartiers", 0.62) { p.choose(.blocks) }
+            play("recherche", 0.26) { p.board?.setQuery("vid") }
+            play("effacer", 0.26) { p.board?.setQuery("") }
+            if p.board?.viewButtons.contains(.arc) == true { play("arc", 0.62) { p.choose(.arc) } }
+            play("tiroirs", 0.62) { p.choose(.drawers) }
+            play("fermeture", 0.336) { p.close() }
+        }
+        exit(0)
+    }
     static func memory() -> Double {
         var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
         let r = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }
