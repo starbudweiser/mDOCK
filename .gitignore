@@ -6,7 +6,7 @@ Icon?
 dev/work/
 maquettes/
 dev/archives/
-dev/docs/pdf/anciens/
+docs/anciens/
 dev/docs/pdf-src/*.html
 __pycache__/
 assets/compile/AppIcon.icns

@@ -1,6 +1,6 @@
 # mDOCK : cadrage
 
-État au 31/12/2026 : direction validée (Dock d'Apple conservé ; Tiroirs, Quartiers et Arc ; Flat Mat aux arrondis resserrés : 10, 7 et 6 points ; Tiroirs par défaut pour les gros dossiers). Version 1.0.0 écrite. Gradins et Parcours ne sont pas retenus.
+État au 31/12/2026 : direction validée (Dock d'Apple conservé ; Tiroirs, Quartiers et Arc ; Flat Mat aux arrondis resserrés : 10, 7 et 6 points ; Tiroirs par défaut pour les gros dossiers). Version 1.0.2 publiée. Gradins et Parcours ne sont pas retenus.
 
 ## But
 

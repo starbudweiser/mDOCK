@@ -42,6 +42,8 @@ At first launch it asks for a permission, which lets it find the folders in the 
 - mDOCK checks GitHub once a day and installs new versions by itself. Turn this off in Settings, or use "Check for updates" in the menu bar icon menu.
 - Settings are in `~/Library/Application Support/mDOCK`.
 
+The [user guide](docs/USER_GUIDE_EN.md) has the details. PDF, in French and English: [overview](docs/mDOCK-presentation-FR-EN.pdf), [guide](docs/mDOCK-guide-FR-EN.pdf).
+
 ## Build
 
 ```bash
@@ -63,7 +65,7 @@ Tapez un nom ou un usage pour chercher. Tenez un fichier au-dessus d'un dossier 
 
 Pour l'installer, téléchargez `mDOCK.zip` dans la [dernière version](https://github.com/starbudweiser/mDOCK/releases/latest) et placez mDOCK dans le dossier Applications. Il se met ensuite à jour seul, sauf si vous le coupez dans les réglages.
 
-Le guide complet est dans [docs/GUIDE_UTILISATEUR.md](docs/GUIDE_UTILISATEUR.md).
+Le guide complet est dans [docs/GUIDE_UTILISATEUR.md](docs/GUIDE_UTILISATEUR.md). En PDF : [présentation](docs/mDOCK-presentation-FR-EN.pdf) et [guide](docs/mDOCK-guide-FR-EN.pdf).
 
 ## Support / Soutenir
 

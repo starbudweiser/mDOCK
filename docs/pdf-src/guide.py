@@ -45,7 +45,8 @@ d.opener("3", R, ("mDOCK propose un rangement, vous le corrigez.", "mDOCK sugges
 d.add(title(R, ("Ranger ses applis", "Sort your apps")) +
       bullets([("Glissez une appli sur un autre thème, dans les tiroirs.", "Drag an app onto another theme, in the drawers."),
                ("Clic droit sur une appli : Ranger dans, Nouveau thème, Modifier la description, Rétablir le rangement proposé.", "Right-click an app: Move to, New theme, Edit description, Restore the suggested theme."),
-               ("Clic droit sur un thème : Renommer.", "Right-click a theme: Rename.")]) +
+               ("Clic droit sur un thème : Renommer.", "Right-click a theme: Rename."),
+               ("En grille, mDOCK place les dossiers en premier, puis les applis, puis les fichiers par type.", "In the grid, mDOCK puts folders first, then apps, then files by type.")]) +
       h3(("Retrouver le Dock d'Apple", "Get Apple's Dock back")) +
       text("Un clic avec ⌥, ⌘, ⌃ ou ⇧, un appui prolongé ou un clic droit gardent le comportement d'Apple. L'interrupteur en haut de la fenêtre met mDOCK en pause.",
            "A click with ⌥, ⌘, ⌃ or ⇧, a long press or a right-click keep Apple's behavior. The switch at the top of the window pauses mDOCK."), R)
