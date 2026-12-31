@@ -29,7 +29,10 @@ mDOCK suggests a theme for each app from its category and the files it opens. Dr
 
 mDOCK needs macOS 14 or later. Download `mDOCK.zip` from the [latest release](https://github.com/starbudweiser/mDOCK/releases/latest), unzip it and move mDOCK to your Applications folder. The app is signed and notarized by Apple.
 
-At first launch it asks for the Accessibility permission, which lets it find the folders in the Dock and answer your click. It reads neither your windows nor what you type elsewhere.
+At first launch it asks for a permission, which lets it find the folders in the Dock and answer your click. It reads neither your windows nor what you type elsewhere.
+
+- macOS 27.3 or later: System Settings › Privacy & Security › System & App Protection Override. Click +, choose mDOCK under "Recently Requested", then "Override System Protections". macOS has no access limited to the Dock, so it asks for full control of the Mac and shows red warnings. "Choose Apps" is not enough.
+- Earlier versions: turn mDOCK on in the window that macOS opens.
 
 ## Good to know
 

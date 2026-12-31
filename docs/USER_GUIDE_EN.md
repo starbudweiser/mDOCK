@@ -3,10 +3,21 @@
 ## Install
 
 1. Download `mDOCK.zip` from the [latest release](https://github.com/starbudweiser/mDOCK/releases/latest), move mDOCK to your Applications folder and open it. Its icon appears in the menu bar with a welcome bubble.
-2. Click **Allow**, then turn mDOCK on in System Settings › Privacy & Security › Accessibility. If the Dock does not react within a few seconds, open the mDOCK window once.
+2. Give the permission it asks for (see below). If the Dock does not react within a few seconds, open the mDOCK window once.
 3. Click a folder of apps in the Dock.
 
-Without this permission, mDOCK cannot tell where your folders are or answer your click. It reads neither your windows nor what you type elsewhere.
+### Give the permission
+
+On macOS 27.3 or later, click **Open System Settings** in the mDOCK bubble. The "System & App Protection Override" pane opens.
+
+1. Click +, then mDOCK under "Recently Requested".
+2. Choose "Override System Protections". "Choose Apps" is not enough: mDOCK would not receive your clicks.
+3. Accept each red warning, then click "Allow System & App Protection Override".
+4. Enter your password if macOS asks for it.
+
+On earlier versions, click **Allow** and turn mDOCK on in the window that macOS opens.
+
+macOS has no access limited to the Dock, hence these warnings. mDOCK uses this access to find the folders in the Dock and answer your click. It reads neither your windows nor what you type elsewhere.
 
 ## Open an app
 
@@ -70,7 +81,7 @@ The effects turn themselves off when the Mac reduces motion.
 
 ## If it does not respond
 
-- **The click still opens Apple's grid.** Check the switch in the window, then the Accessibility permission. If it is already on, turn mDOCK off and on again in the list.
+- **The click still opens Apple's grid.** Check the switch in the window, then "Access to the Dock" in Settings. If it is already allowed, remove mDOCK from the macOS list and add it again.
 - **A folder stayed with Apple's Dock.** It holds mostly documents, or macOS protects it. Choose a view in the window.
 - **The arc does not appear.** It needs a Dock at the bottom of the screen; on the side, mDOCK opens the drawers.
 

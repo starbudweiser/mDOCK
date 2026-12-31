@@ -51,10 +51,11 @@ struct MainPage: View {
     private var access: some View {
         Card(grow: true) {
             VStack(spacing: 12) {
-                Image(nsImage: Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap(NSImage.init(contentsOf:)) ?? NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
+                Image(nsImage: Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap(NSImage.init(contentsOf:)) ?? NSApp.applicationIconImage).resizable().frame(width: Access.byHand ? 72 : 96, height: Access.byHand ? 72 : 96)
                 Text(L.t("access.title")).font(ui(14, .bold)).foregroundStyle(C.textStrong)
-                Text(L.t("access.text")).foregroundStyle(C.textMuted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                Button(L.t("set.grant")) { m.askAccessibility() }.buttonStyle(MatButton(primary: true)).padding(.top, 4)
+                Text(L.t(m.partial ? "access.partial" : Access.byHand ? "access.why" : "access.text")).foregroundStyle(C.textMuted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                if Access.byHand { AccessSteps() }
+                Button(L.t(Access.byHand ? "access.open" : "set.grant")) { m.askAccess() }.buttonStyle(MatButton(primary: true)).padding(.top, 4)
             }.frame(maxWidth: 520 * Sizes.text, maxHeight: .infinity).frame(maxWidth: .infinity)
         }
     }
@@ -65,6 +66,20 @@ struct MainPage: View {
                 Card(h: 12, v: 4) { ForEach(part) { FolderLine(m: m, row: $0, last: $0.path == part.last?.path) } }
             }
         }
+    }
+}
+
+/// Marche à suivre dans le volet de macOS 27.3, avec ses libellés exacts.
+struct AccessSteps: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(Access.steps.enumerated()), id: \.offset) { i, step in
+                HStack(alignment: .firstTextBaseline, spacing: 9) {
+                    Text("\(i + 1)").font(ui(13, .bold)).foregroundStyle(C.textStrong).frame(width: 12 * Sizes.text, alignment: .trailing)
+                    Text(step).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -96,7 +111,7 @@ struct SettingsSheet: View {
             group {
                 row(L.t("set.login")) { Switch(label: L.t("set.login"), on: m.atLogin) { m.setLogin(!m.atLogin) } }
                 row(L.t("set.ax"), hint: L.t("set.axHint")) {
-                    if m.trusted { Text(L.t("set.granted")).font(ui(13, .semibold)).foregroundStyle(C.success) } else { Button(L.t("set.grant")) { m.askAccessibility() }.buttonStyle(MatButton()) }
+                    if m.trusted { Text(L.t("set.granted")).font(ui(13, .semibold)).foregroundStyle(C.success) } else { Button(L.t("set.grant")) { m.askAccess() }.buttonStyle(MatButton()) }
                 }
                 row(L.t("set.effects"), hint: L.t("set.effectsHint"), last: true) { Switch(label: L.t("set.effects"), on: m.config.effects) { m.config.effects.toggle() } }
             }
@@ -147,10 +162,12 @@ struct HelloBubble: View {
     var body: some View {
         Floating(width: 320) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(branded: L.t("hello.title")).font(ui(15, .bold)).foregroundStyle(C.textStrong)
-                Text(L.t(Model.shared.trusted ? "hello.text" : "hello.access")).foregroundStyle(C.textMuted).fixedSize(horizontal: false, vertical: true).padding(.top, 5).padding(.bottom, 12)
-                HStack { Text(L.t("set.login")); Spacer(); Switch(label: L.t("set.login"), on: login) { login.toggle() } }.frame(minHeight: 28).padding(.bottom, 12)
-                Button(L.t(Model.shared.trusted ? "hello.ok" : "set.grant")) { done(login) }.buttonStyle(MatButton(primary: true, wide: true)).keyboardShortcut(.defaultAction)
+                let ok = Model.shared.trusted, hand = !ok && Access.byHand
+                Text(branded: L.t(hand ? "access.title" : "hello.title")).font(ui(15, .bold)).foregroundStyle(C.textStrong).fixedSize(horizontal: false, vertical: true)
+                Text(L.t(ok ? "hello.text" : hand ? "access.why" : "hello.access")).foregroundStyle(C.textMuted).fixedSize(horizontal: false, vertical: true).padding(.top, 5).padding(.bottom, 12)
+                if hand { AccessSteps().padding(.bottom, 12) }
+                if !Model.shared.config.setupDone { HStack { Text(L.t("set.login")); Spacer(); Switch(label: L.t("set.login"), on: login) { login.toggle() } }.frame(minHeight: 28).padding(.bottom, 12) }
+                Button(L.t(ok ? "hello.ok" : hand ? "access.open" : "set.grant")) { done(login) }.buttonStyle(MatButton(primary: true, wide: true)).keyboardShortcut(.defaultAction)
             }
         }.padding(.top, 6).background(alignment: .top) { Rectangle().fill(C.surfaceRaised).frame(width: 12, height: 12).rotationEffect(.degrees(45)).offset(x: arrow, y: 1) }
     }

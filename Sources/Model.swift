@@ -22,7 +22,8 @@ final class Model: ObservableObject {
     static let shared = Model()
     @Published var config = Config() { didSet { if config != oldValue { changed(oldValue) } } }
     @Published var showSettings = false { didSet { if showSettings != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
-    @Published var trusted = false { didSet { if trusted != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
+    @Published var trusted = false { didSet { if trusted != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit(); Presence.shared.accessChanged() } } } }
+    @Published var partial = false              // macOS 27.3 : accès donné à certaines apps seulement
     @Published var atLogin = false
     @Published var shownZoom = 1.0
     @Published private(set) var folders: [FolderRow] = [] { didSet { if !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
@@ -30,6 +31,7 @@ final class Model: ObservableObject {
     var lastTheme: [String: String] = [:]       // dernier tiroir ouvert, le temps de la session
     var preview = false                         // captures et essais : aucun effet sur le système
     private static let icons = DispatchQueue(label: "mDOCK icônes", qos: .utility)     // une icône à la fois, sans presser
+    private var asking: Timer?
     private var saving: DispatchWorkItem?, savingUsage: DispatchWorkItem?
 
     var isDark: Bool { config.theme == .dark || config.theme == .auto && UserDefaults.standard.string(forKey: "AppleInterfaceStyle") == "Dark" }
@@ -85,13 +87,14 @@ final class Model: ObservableObject {
     /// Met l'écoute du Dock en accord avec le réglage et l'autorisation.
     func watch() {
         guard !preview else { return }
-        trusted = AXIsProcessTrusted()
+        let s = Access.state; trusted = s == .full; partial = s == .partial
         if config.enabled && trusted { if DockWatcher.shared.start() { readDock() } } else { DockWatcher.shared.stop(); PanelController.shared.close() }
     }
 
     func applyTheme() { Socle.apply(config.theme == .light ? .light : config.theme == .dark ? .dark : .system) }
     func refreshSystem() {
-        let now = AXIsProcessTrusted()
+        let s = Access.state, now = s == .full
+        if partial != (s == .partial) { partial = s == .partial; DispatchQueue.main.async { AppDelegate.shared?.fit() } }
         if now != trusted || (now && config.enabled && !DockWatcher.shared.isRunning) { watch() } else if now { readDock() }
         trusted = now; atLogin = SMAppService.mainApp.status == .enabled
     }
@@ -102,6 +105,15 @@ final class Model: ObservableObject {
         }
         atLogin = SMAppService.mainApp.status == .enabled
     }
-    func askAccessibility() { _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) }
+    /// Demande l'autorisation, puis la guette toutes les deux secondes pendant dix minutes au plus : macOS 27.3 ne prévient pas toujours.
+    func askAccess() {
+        if Access.byHand { showSettings = false }       // la marche à suivre est dans la page principale
+        Access.request()
+        asking?.invalidate(); var left = 300
+        asking = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { t in MainActor.assumeIsolated {
+            left -= 1; Model.shared.refreshSystem()
+            if Model.shared.trusted || left == 0 { t.invalidate() }
+        } }
+    }
     func zoom(_ step: Int) { config.zoom = InterfaceZoom.next(from: shownZoom, step: step, in: InterfaceZoom.available(in: Sizes.area, base: Sizes.base)) }
 }

@@ -9,10 +9,10 @@ I = ("Installer", "Install")
 d.opener("1", I, ("Une autorisation, et le Dock répond.", "One permission, and the Dock responds."), "install.jpg", I)
 d.add(title(I, ("Premiers pas", "First steps")) +
       steps([("<b>Ouvrez mDOCK.</b> Son icône apparaît dans la barre des menus, avec une bulle d'accueil.", "<b>Open mDOCK.</b> Its icon appears in the menu bar with a welcome bubble."),
-             ("<b>Autorisez l'accessibilité.</b> Cliquez sur Autoriser, puis activez mDOCK dans Réglages Système › Confidentialité et sécurité › Accessibilité.", "<b>Allow Accessibility.</b> Click Allow, then turn mDOCK on in System Settings › Privacy & Security › Accessibility."),
+             ("<b>Donnez l'autorisation.</b> Cliquez sur Ouvrir Réglages Système. Avec macOS 27.3 ou plus récent : +, puis mDOCK sous « Demande récente », puis « Ignorer les protections système ». Avant : cochez mDOCK dans la fenêtre de macOS.", "<b>Give the permission.</b> Click Open System Settings. On macOS 27.3 or later: +, then mDOCK under “Recently Requested”, then “Override System Protections”. Before: turn mDOCK on in the macOS window."),
              ("<b>Cliquez sur un dossier d'applis du Dock.</b> Il s'ouvre rangé par thème.", "<b>Click a folder of apps in the Dock.</b> It opens sorted by theme.")]) +
-      note(("Sans cette autorisation, mDOCK ne peut pas savoir où sont vos dossiers. Il ne lit ni vos fenêtres ni ce que vous tapez ailleurs.",
-            "Without this permission, mDOCK cannot tell where your folders are. It reads neither your windows nor what you type elsewhere.")), I)
+      note(("macOS ne propose pas d'accès limité au Dock, d'où ses avertissements en rouge. mDOCK ne lit ni vos fenêtres ni ce que vous tapez ailleurs.",
+            "macOS has no access limited to the Dock, hence its red warnings. mDOCK reads neither your windows nor what you type elsewhere.")), I)
 d.add(title(I, ("Une vue par dossier", "One view per folder")) +
       shot("main", ("Un clic sur l'icône de la barre des menus ouvre cette fenêtre. « Dock d'Apple » rend le dossier à macOS.",
                     "Click the menu bar icon to open this window. “Apple's Dock” gives the folder back to macOS.")) +
@@ -52,8 +52,8 @@ d.add(title(R, ("Ranger ses applis", "Sort your apps")) +
 d.add(title(R, ("Réglages", "Settings")) +
       shot("settings", ("Apparence, langue, police très lisible, tailles, effets et mises à jour.", "Appearance, language, highly legible font, sizes, effects and updates.")), R)
 d.add(title(R, ("Si ça ne répond pas", "If it does not respond")) +
-      cards([("Le clic ouvre encore la grille d'Apple", "Vérifiez l'interrupteur de la fenêtre, puis l'accessibilité. Si elle est active, désactivez puis réactivez mDOCK dans la liste.",
-              "The click still opens Apple's grid", "Check the switch in the window, then Accessibility. If it is on, turn mDOCK off and on again in the list."),
+      cards([("Le clic ouvre encore la grille d'Apple", "Vérifiez l'interrupteur de la fenêtre, puis « Accès au Dock » dans les réglages. S'il est autorisé, retirez mDOCK de la liste de macOS et ajoutez-le de nouveau.",
+              "The click still opens Apple's grid", "Check the switch in the window, then “Access to the Dock” in Settings. If it is allowed, remove mDOCK from the macOS list and add it again."),
              ("Un dossier est resté au Dock d'Apple", "Il contient surtout des documents, ou macOS le protège. Choisissez une vue dans la fenêtre.",
               "A folder stayed with Apple's Dock", "It holds mostly documents, or macOS protects it. Choose a view in the window."),
              ("L'arc n'apparaît pas", "Il demande un Dock en bas de l'écran. Sur le côté, mDOCK ouvre les tiroirs.",

@@ -87,6 +87,8 @@ enum SelfTest {
         m.config = Config()
         if FileManager.default.fileExists(atPath: folder) { Gestures.run(folder, check) }
         m.config = Config()
+        check("libellés de l'autorisation conformes à macOS \(Access.renamed())", Access.renamed().isEmpty)
+        check("adresse du volet", Access.pane.absoluteString.hasSuffix("?Privacy_Accessibility") && Access.steps.count == 4)
         // Fenêtre : chaque ligne des réglages tient sur sa largeur.
         for lang in L.codes { for scale in Sizes.texts { for legible in [false, true] {
             m.config.language = lang; m.config.textScale = scale; m.config.legibleFont = legible
@@ -183,7 +185,7 @@ enum Capture {
         var c = env["MDOCK_REAL"] != nil ? Config.load() : Config()
         c.theme = theme == "sand" ? .light : .dark; c.textScale = env["MDOCK_TEXT"].flatMap(Double.init) ?? 1; c.zoom = env["MDOCK_ZOOM"].flatMap(Double.init) ?? 1; c.legibleFont = env["MDOCK_LEGIBLE"] != nil; c.language = env["MDOCK_LANG"] ?? "fr"
         c.effects = screen == "settings"      // panneaux figés ; la feuille de réglages montre le réglage de départ
-        m.config = c; m.usage = env["MDOCK_REAL"] != nil ? Usage.load() : Usage(); m.trusted = env["MDOCK_UNTRUSTED"] == nil; m.atLogin = true
+        m.config = c; m.usage = env["MDOCK_REAL"] != nil ? Usage.load() : Usage(); m.trusted = env["MDOCK_UNTRUSTED"] == nil; m.partial = env["MDOCK_UNTRUSTED"] == "partial"; m.atLogin = true
         Socle.brand(Brand.name, color: Brand.color); m.applyTheme()
         let hidden = Set((env["MDOCK_SKIP"] ?? "").split(separator: ",").map(String.init))      // captures publiques : applis à taire
         let part = screen.split(separator: ":", maxSplits: 1).map(String.init), scale: CGFloat = CGFloat(env["MDOCK_SCALE"].flatMap(Double.init) ?? 2)

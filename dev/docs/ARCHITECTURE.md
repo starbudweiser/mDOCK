@@ -6,6 +6,7 @@ Swift natif, macOS 14 ou plus, sans dépendance. Panneau en AppKit et Core Anima
 
 | Fichier | Rôle |
 |---|---|
+| `Access.swift` | Autorisation : volet de macOS 27.3, accès complet exigé (un accès « certaines apps » ne laisse passer aucun clic), marche à suivre avec les libellés du système. |
 | `DockWatcher.swift` | Lit les dossiers du Dock par l'accessibilité et intercepte le clic, sur son propre fil. |
 | `Panel.swift` | Place, ouvre et ferme le panneau ; lance les applis. |
 | `Board.swift` | Contenu du panneau : en-tête, Tiroirs, Quartiers, Arc, Grille, recherche, clavier, glisser. |

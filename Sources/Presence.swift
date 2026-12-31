@@ -56,10 +56,9 @@ final class Presence: NSObject {
         let x = min(max(anchor.rect.midX - width / 2, visible.minX + 8), visible.maxX - width - 8)
         let host = NSHostingView(rootView: HelloBubble(arrow: anchor.rect.midX - x - width / 2) { login in
             let m = Model.shared
-            m.config.setupDone = true
-            if login { m.setLogin(true) }
-            Presence.shared.closeBubble()
-            if !m.trusted { m.askAccessibility() }
+            if !m.config.setupDone { m.config.setupDone = true; if login { m.setLogin(true) } }
+            if m.trusted || !Access.byHand { Presence.shared.closeBubble() }     // sinon la marche à suivre reste affichée
+            if !m.trusted { m.askAccess() }
         })
         let size = host.fittingSize
         let p = FloatPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -68,6 +67,8 @@ final class Presence: NSObject {
         p.setFrame(NSRect(x: x, y: anchor.rect.minY - 4 - size.height, width: size.width, height: size.height), display: true)
         bubble = p; p.orderFrontRegardless()
     }
+    /// Autorisation donnée pendant que la bulle guide : elle le dit et montre la suite.
+    func accessChanged() { if bubble != nil, m.trusted { closeBubble(); hello() } }
     func closeBubble() { bubble?.orderOut(nil); bubble?.contentView = nil; bubble = nil }
 
     func menu() -> NSMenu {

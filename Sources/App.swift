@@ -75,7 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if CommandLine.arguments.contains("--window") { showMain() }
         if CommandLine.arguments.contains("--settings") { m.showSettings = true; showMain() }
         if let i = CommandLine.arguments.firstIndex(of: "--open"), i + 1 < CommandLine.arguments.count { Trial.open(CommandLine.arguments[i + 1]) }
-        if !m.config.setupDone, !Self.isQuiet { DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { Presence.shared.hello() } }
+        if !m.config.setupDone || !m.trusted && Access.byHand, !Self.isQuiet { DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { Presence.shared.hello() } }
     }
 
     private func watchKeys() {

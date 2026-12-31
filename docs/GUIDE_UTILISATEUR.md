@@ -3,10 +3,21 @@
 ## Installer
 
 1. Téléchargez `mDOCK.zip` dans la [dernière version](https://github.com/starbudweiser/mDOCK/releases/latest), placez mDOCK dans le dossier Applications et ouvrez-le. Son icône apparaît dans la barre des menus, avec une bulle d'accueil.
-2. Cliquez sur **Autoriser**, puis activez mDOCK dans Réglages Système › Confidentialité et sécurité › Accessibilité. Si le Dock ne réagit pas dans les secondes qui suivent, ouvrez une fois la fenêtre de mDOCK.
+2. Donnez l'autorisation demandée (voir ci-dessous). Si le Dock ne réagit pas dans les secondes qui suivent, ouvrez une fois la fenêtre de mDOCK.
 3. Cliquez sur un dossier d'applis dans le Dock.
 
-Sans cette autorisation, mDOCK ne peut pas savoir où sont vos dossiers ni répondre à votre clic. Il ne lit ni vos fenêtres ni ce que vous tapez ailleurs.
+### Donner l'autorisation
+
+Avec macOS 27.3 ou plus récent, cliquez sur **Ouvrir Réglages Système** dans la bulle de mDOCK. Le volet « Ignorer les protections du système et des apps » s'ouvre.
+
+1. Cliquez sur +, puis sur mDOCK sous « Demande récente ».
+2. Choisissez « Ignorer les protections système ». « Choisir des apps » ne suffit pas : mDOCK ne recevrait pas vos clics.
+3. Validez chaque avertissement rouge, puis cliquez sur « Permettre d'ignorer les protections du système et des apps ».
+4. Entrez votre mot de passe si macOS le demande.
+
+Avec une version plus ancienne, cliquez sur **Autoriser** et cochez mDOCK dans la fenêtre que macOS ouvre.
+
+macOS ne propose pas d'accès limité au Dock, d'où ces avertissements. mDOCK se sert de cet accès pour repérer les dossiers du Dock et répondre à votre clic. Il ne lit ni vos fenêtres ni ce que vous tapez ailleurs.
 
 ## Ouvrir une appli
 
@@ -70,7 +81,7 @@ Les effets se coupent d'eux-mêmes si le Mac réduit les animations.
 
 ## Si ça ne répond pas
 
-- **Le clic ouvre encore la grille d'Apple.** Vérifiez l'interrupteur de la fenêtre, puis l'autorisation d'accessibilité. Si elle est déjà active, désactivez puis réactivez mDOCK dans la liste.
+- **Le clic ouvre encore la grille d'Apple.** Vérifiez l'interrupteur de la fenêtre, puis « Accès au Dock » dans les réglages. S'il est déjà autorisé, retirez mDOCK de la liste de macOS et ajoutez-le de nouveau.
 - **Un dossier est resté au Dock d'Apple.** Il contient surtout des documents, ou macOS le protège. Choisissez une vue dans la fenêtre.
 - **L'arc n'apparaît pas.** Il demande un Dock en bas de l'écran ; sur le côté, mDOCK ouvre les tiroirs.
 

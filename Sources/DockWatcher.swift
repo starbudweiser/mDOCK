@@ -63,7 +63,7 @@ final class DockWatcher: @unchecked Sendable {
     /// Démarre l'écoute. Faux sans l'autorisation d'accessibilité.
     @discardableResult func start() -> Bool {
         guard loop == nil else { return true }
-        guard AXIsProcessTrusted() else { return false }
+        guard Access.state == .full else { return false }
         screensChanged()
         let ready = DispatchSemaphore(value: 0); var ok = false
         let t = Thread { [self] in

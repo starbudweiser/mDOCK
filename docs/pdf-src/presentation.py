@@ -36,7 +36,7 @@ d.add(title(B, ("Fiche technique", "Technical details")) +
       table((["Sujet", "Détail"], ["Topic", "Detail"]),
             [(["Version", "1.0.0 · licence MIT"], ["Version", "1.0.0 · MIT license"]),
              (["Système", "macOS 14 ou plus récent"], ["System", "macOS 14 or later"]),
-             (["Autorisation", "Accessibilité, pour repérer les dossiers du Dock et répondre au clic"], ["Permission", "Accessibility, to find the Dock folders and answer the click"]),
+             (["Autorisation", "contrôle du Mac, pour repérer les dossiers du Dock et répondre au clic"], ["Permission", "control of the Mac, to find the Dock folders and answer the click"]),
              (["Mesuré sur un Mac Apple Silicon", "processeur à 0,0 % au repos, 28 Mo de mémoire, panneau prêt en 30 à 60 ms"], ["Measured on an Apple Silicon Mac", "0.0% processor at rest, 28 MB of memory, panel ready in 30 to 60 ms"]),
              (["Langues", "français, anglais, espagnol, italien"], ["Languages", "French, English, Spanish, Italian"]),
              (["Lecture", "police très lisible, texte jusqu'à 150 %, interface de 90 à 150 %"], ["Reading", "highly legible font, text up to 150%, interface 90 to 150%"])]) +
