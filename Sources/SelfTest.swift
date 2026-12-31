@@ -57,6 +57,8 @@ enum SelfTest {
         let edge = Placement.frame(CGSize(width: 1064, height: 620), icon: CGRect(x: 3380, y: 5, width: 60, height: 77), room: room, side: .bottom)
         check("panneau tenu dans l'écran", edge.maxX <= 3430 && room.contains(edge))
         let l = CGRect(x: 4, y: 700, width: 60, height: 60), rl = Placement.room(icon: l, screen: scr, visible: CGRect(x: 70, y: 0, width: 3370, height: 1409), side: .left)
+        let r = CGRect(x: 4447, y: 609, width: 64, height: 48), rr = Placement.room(icon: r, screen: tall, visible: tall, side: .right), fr = Placement.frame(CGSize(width: 724, height: 502), icon: r, room: rr, side: .right)
+        check("Dock masqué à droite", Placement.side(icon: r, screen: tall) == .right && fr.maxX == 4439 && tall.contains(fr) && abs(fr.midY - r.midY) <= 1)
         check("Dock à gauche", Placement.side(icon: l, screen: scr) == .left && Placement.frame(CGSize(width: 724, height: 502), icon: l, room: rl, side: .left).minX == 78)
         let it = CGRect(x: 3900, y: -180, width: 60, height: 70), rt = Placement.room(icon: it, screen: tall, visible: CGRect(x: 3440, y: -100, width: 1080, height: 1810), side: .bottom)
         check("écran vertical", Placement.side(icon: it, screen: tall) == .bottom && rt.width == 1060 && rt.minY == -92)
@@ -91,6 +93,8 @@ enum SelfTest {
         if FileManager.default.fileExists(atPath: folder) { Gestures.run(folder, check) }
         m.config = Config()
         check("libellés de l'autorisation conformes à macOS \(Access.renamed())", Access.renamed().isEmpty)
+        let two = Board(look: Look(dark: true, zoom: 1, text: 1, scale: 1), title: "T", path: "/T", items: mixed.filter { $0.kind == .app }, kind: .drawers, room: CGSize(width: 1400, height: 1000), running: [], seen: nil, theme: nil, canGoBack: false, views: [.blocks, .drawers])
+        check("Dock sur le côté : pas de bouton Arc", two.viewButtons == [.blocks, .drawers])
         check("adresse du volet", Access.pane.absoluteString.hasSuffix("?Privacy_Accessibility") && Access.steps.count == 4)
         // Fenêtre : chaque ligne des réglages tient sur sa largeur.
         for lang in L.codes { for scale in Sizes.texts { for legible in [false, true] {

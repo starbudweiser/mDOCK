@@ -84,7 +84,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         var zoom = CGFloat(c.zoom)
         func make(_ z: CGFloat, _ k: ViewKind) -> Board {
             Board(look: Look(dark: m.isDark, zoom: z, text: CGFloat(c.textScale), scale: screen.backingScaleFactor), title: here.title, path: here.path, items: items, kind: k, room: room.size,
-                  running: m.running, seen: m.usage.seen[folder.path], theme: theme ?? m.lastTheme[here.path], canGoBack: nested)
+                  running: m.running, seen: m.usage.seen[folder.path], theme: theme ?? m.lastTheme[here.path], canGoBack: nested, views: views)
         }
         var b = make(zoom, kind)
         // Trop grand pour l'écran (petit écran, texte et interface agrandis) : on réduit, jamais on ne coupe.
@@ -110,9 +110,11 @@ final class PanelController: NSObject, NSWindowDelegate {
         lay(theme: theme, from: r, query: q); self.board?.focusField()
         if !keep { m.config.folders[folder.path] = old }
     }
+    /// L'arc s'appuie sur un Dock en bas : ailleurs, il n'est pas proposé.
+    private var views: [ViewKind] { ViewKind.themed.filter { side == .bottom || $0 != .arc } }
     func cycle(_ d: Int) {
         guard let k = board?.kind, trail.count == 1 else { return }
-        let all = ViewKind.themed.filter { side == .bottom || $0 != .arc }, i = all.firstIndex(of: k) ?? 0
+        let all = views, i = all.firstIndex(of: k) ?? 0
         choose(all[(i + d + all.count) % all.count])
     }
     func enter(_ i: Item) { let r = shown; trail.append((i.name, i.target.path)); lay(theme: nil, from: r); board?.focusField() }

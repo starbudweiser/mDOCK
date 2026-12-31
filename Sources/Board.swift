@@ -16,6 +16,7 @@ final class SearchField: NSTextField {
 final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
     static let private_ = NSPasteboard.PasteboardType("fr.stephan.mdock.app")
     let look: Look, title: String, path: String, room: CGSize, running: Set<String>, seen: Double?, canGoBack: Bool
+    let views: [ViewKind]       // vues proposées : sans l'arc quand le Dock n'est pas en bas
     private(set) var items: [Item], groups: [(theme: AppTheme, items: [Item])] = []
     private(set) var kind: ViewKind
     let card = FlipView()
@@ -29,8 +30,8 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
     private var intent: DispatchWorkItem?, lastPoint = CGPoint.zero
     private var isUsingMouse = false
 
-    init(look: Look, title: String, path: String, items: [Item], kind: ViewKind, room: CGSize, running: Set<String>, seen: Double?, theme: String?, canGoBack: Bool) {
-        self.look = look; self.title = title; self.path = path; self.items = items; self.kind = kind; self.room = room; self.running = running; self.seen = seen; self.canGoBack = canGoBack
+    init(look: Look, title: String, path: String, items: [Item], kind: ViewKind, room: CGSize, running: Set<String>, seen: Double?, theme: String?, canGoBack: Bool, views: [ViewKind] = ViewKind.themed) {
+        self.views = views; self.look = look; self.title = title; self.path = path; self.items = items; self.kind = kind; self.room = room; self.running = running; self.seen = seen; self.canGoBack = canGoBack
         super.init(frame: .zero)
         wantsLayer = true
         addSubview(card); card.wantsLayer = true
@@ -54,6 +55,7 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
 
     // MARK: Construction
 
+    var viewButtons: [ViewKind] { switches.map(\.0) }
     func show(_ k: ViewKind) { kind = k; build() }
     func reload(_ fresh: [Item]) { items = fresh; regroup(); if !groups.contains(where: { $0.theme.id == themeID }) { themeID = groups.first?.theme.id ?? "" }; build() }
 
@@ -93,10 +95,10 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
             c.show(shown) { look.line(shown, f, look.strong, in: $0) }; v.addSubview(c); x += w + gap
         }
         guard search else { return }
-        let bw = look.p(32), sw = bw * CGFloat(ViewKind.themed.count) + look.p(4), side = look.p(26)
+        let bw = look.p(32), sw = bw * CGFloat(views.count) + look.p(4), side = look.p(26)
         let bar = plate(CGRect(x: end - sw, y: y, width: sw, height: h), look.sunken, look.rControl, in: v)
         switchPill.backgroundColor = look.selected.cgColor; switchPill.cornerRadius = look.rControl - look.p(2); bar.layer?.addSublayer(switchPill)
-        for (i, k) in ViewKind.themed.enumerated() {
+        for (i, k) in views.enumerated() {
             let g = Glyph(CGRect(x: look.p(2) + CGFloat(i) * bw, y: (h - side) / 2, width: bw, height: side), look, k.symbol, side: 15, label: L.t("view." + k.rawValue))
             g.isOn = k == kind; g.action = { _, _ in PanelController.shared.choose(k) }; bar.addSubview(g); switches.append((k, g))
             if k == kind { Motion.slide(switchPill, to: g.frame, animated: false) }

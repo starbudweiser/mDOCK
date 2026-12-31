@@ -42,7 +42,16 @@ Mesures du 31/12/2026, macOS 27.3, Dock en bas.
 | Ouverture | 26 à 63 ms pour préparer le panneau, 104 à 151 ms entre l'appui (40 ms compris) et la fenêtre à l'écran |
 | Interactions | 28 gestes joués par `--selftest`, un clic, un appui long et un fichier glissé joués sur le vrai Dock |
 
-Pas encore vérifié en conditions réelles : Dock à gauche ou à droite, Dock masqué, images par seconde à 240 Hz.
+Dock déplacé pour de vrai (`dev/tools/dock_cote.swift`, vrais clics, Dock et pointeur rendus ensuite) :
+
+| Dock | Panneau visible après l'appui | Dans l'écran, reste ouvert, se ferme au second clic |
+| --- | --- | --- |
+| à gauche | 158 ms | oui |
+| à droite, second écran vertical | 106 à 113 ms | oui |
+| masqué, en bas | 110 ms | oui |
+| masqué, à gauche | 104 ms | oui |
+
+Pas encore vérifié en conditions réelles : Dock masqué à droite (le geste simulé ne le fait pas sortir du bord ; le placement est couvert par `--selftest`), Dock au-dessus d'une appli en plein écran, images par seconde à 240 Hz.
 
 Objectifs de départ :
 
