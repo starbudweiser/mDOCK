@@ -13,7 +13,7 @@ d.add(title(I, ("Premiers pas", "First steps")) +
              ("<b>Cliquez sur un dossier d'applis du Dock.</b> Il s'ouvre rangé par thème.", "<b>Click a folder of apps in the Dock.</b> It opens sorted by theme.")]) +
       note(("Sans cette autorisation, mDOCK ne peut pas savoir où sont vos dossiers. Il ne lit ni vos fenêtres ni ce que vous tapez ailleurs.",
             "Without this permission, mDOCK cannot tell where your folders are. It reads neither your windows nor what you type elsewhere.")), I)
-d.add(title(I, ("Choisir la vue de chaque dossier", "Choose a view for each folder")) +
+d.add(title(I, ("Une vue par dossier", "One view per folder")) +
       shot("main", ("Un clic sur l'icône de la barre des menus ouvre cette fenêtre. « Dock d'Apple » rend le dossier à macOS.",
                     "Click the menu bar icon to open this window. “Apple's Dock” gives the folder back to macOS.")) +
       text("Les dossiers que macOS protège (Téléchargements, Documents, iCloud Drive, disques externes) restent au Dock d'Apple tant que vous ne choisissez pas une vue.",
@@ -22,7 +22,8 @@ d.add(title(I, ("Choisir la vue de chaque dossier", "Choose a view for each fold
 Q = ("Au quotidien", "Every day")
 d.opener("2", Q, ("Ouvrir, chercher, déposer un fichier.", "Open, search, drop a file."), "daily.jpg", Q, right=True)
 d.add(title(Q, ("Le panneau", "The panel")) +
-      shot_marked("drawers", [(30, 9), (90, 9), (18, 30), (60, 30), (12, 92)],
+      "<style>.shot img{display:block}</style>" +
+      shot_marked("drawers", [(70, 10.4), (97.6, 10.4), (2.4, 26.5), (90, 19.9), (32, 90.6)],
             [("Recherche par nom ou par usage : tapez dès l'ouverture.", "Search by name or by use: type as soon as it opens."),
              ("Changement de vue : quartiers, tiroirs, arc. Le choix est retenu pour ce dossier.", "Switch views: blocks, drawers, arc. The choice is kept for this folder."),
              ("Survolez un thème pour ouvrir son tiroir. Glissez-le pour changer l'ordre.", "Point at a theme to open its drawer. Drag it to change the order."),

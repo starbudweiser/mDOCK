@@ -182,7 +182,7 @@ enum Capture {
         m.preview = true
         var c = env["MDOCK_REAL"] != nil ? Config.load() : Config()
         c.theme = theme == "sand" ? .light : .dark; c.textScale = env["MDOCK_TEXT"].flatMap(Double.init) ?? 1; c.zoom = env["MDOCK_ZOOM"].flatMap(Double.init) ?? 1; c.legibleFont = env["MDOCK_LEGIBLE"] != nil; c.language = env["MDOCK_LANG"] ?? "fr"
-        c.effects = false
+        c.effects = screen == "settings"      // panneaux figés ; la feuille de réglages montre le réglage de départ
         m.config = c; m.usage = env["MDOCK_REAL"] != nil ? Usage.load() : Usage(); m.trusted = env["MDOCK_UNTRUSTED"] == nil; m.atLogin = true
         Socle.brand(Brand.name, color: Brand.color); m.applyTheme()
         let hidden = Set((env["MDOCK_SKIP"] ?? "").split(separator: ",").map(String.init))      // captures publiques : applis à taire
@@ -222,6 +222,11 @@ enum Capture {
         RunLoop.main.run(until: Date().addingTimeInterval(0.4))
         guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(view.bounds.width * 2), pixelsHigh: Int(view.bounds.height * 2), bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return 1 }
         rep.size = view.bounds.size; view.cacheDisplay(in: view.bounds, to: rep)
+        if ["main", "settings"].contains(screen), let ctx = NSGraphicsContext(bitmapImageRep: rep) {     // boutons de fenêtre : dessinés par macOS, absents hors écran
+            NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = ctx
+            for (x, color) in [(27.0, "#ff5f57"), (50, "#febc2e"), (73, "#28c840")] { NSColor(hex: color).setFill(); NSBezierPath(ovalIn: NSRect(x: x - 7, y: view.bounds.height - 26 - 7, width: 14, height: 14)).fill() }
+            NSGraphicsContext.restoreGraphicsState()
+        }
         return save(rep, path, "\(screen) \(theme) \(Int(view.bounds.width)) × \(Int(view.bounds.height))")
     }
     private static func save(_ rep: NSBitmapImageRep?, _ path: String, _ said: String) -> Int32 {
