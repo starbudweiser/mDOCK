@@ -7,6 +7,6 @@ dev/work/
 maquettes/
 dev/archives/
 docs/anciens/
-dev/docs/pdf-src/*.html
+docs/pdf-src/*.html
 __pycache__/
 assets/compile/AppIcon.icns
