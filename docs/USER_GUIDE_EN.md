@@ -1,0 +1,75 @@
+# mDOCK: user guide
+
+## Install
+
+1. Open mDOCK. Its icon appears in the menu bar with a welcome bubble.
+2. Click **Allow**, then turn mDOCK on in System Settings › Privacy & Security › Accessibility. If the Dock does not react within a few seconds, open the mDOCK window once.
+3. Click a folder of apps in the Dock.
+
+Without this permission, mDOCK cannot tell where your folders are or answer your click. It reads neither your windows nor what you type elsewhere.
+
+## Open an app
+
+| View | Choose it when |
+| --- | --- |
+| **Drawers** | you have many apps, or forgot a name. Point at a theme and its apps appear with what they do. |
+| **Blocks** | you want to see everything at once. Each theme has its block. |
+| **Arc** | you know the gesture. Aim at a theme around the Dock, then the app behind it. Ten apps per theme at most; beyond that, the nine you open most and a "…" button to the drawer. |
+| **Grid** | the folder is small. Subfolders open in the same panel. |
+
+The three buttons at the top right of the panel switch views. mDOCK remembers the choice for that folder.
+
+A green dot marks an app that is already running. A brief tint marks an app updated since your last visit.
+
+## Search
+
+Start typing as soon as the panel is open. The search covers name, description and theme, and ignores accents.
+
+| Key | Effect |
+| --- | --- |
+| ↑ ↓ | next or previous app |
+| ← → | next or previous theme, when the search is empty |
+| Return | open the selected app |
+| ⇥ | next view |
+| Esc | clear the search, then close |
+
+⌘-click an app to show it in the Finder.
+
+## Open a file with the right app
+
+Hold a file over a Dock folder for a moment. The panel opens and lights only the apps that can read that file. Drop it on one of them. Dropped anywhere else in the panel, the file stays where it was.
+
+Dropped on the folder icon itself, the file is moved there by Apple's Dock, as usual.
+
+## Sort
+
+mDOCK suggests a theme for each app from its category and the files it opens. To correct it:
+
+- in the drawers, drag an app onto another theme;
+- drag a theme up or down to change the order;
+- right-click an app: **Move to**, **New theme…**, **Edit description…**, **Restore the suggested theme**;
+- right-click a theme: **Rename theme…**.
+
+## Choose which folders mDOCK opens
+
+Click the menu bar icon. The window lists your Dock folders, each with a menu. **Apple's Dock** gives the folder back to macOS. **Reset** returns to the suggested views.
+
+Folders that macOS protects (Downloads, Documents, iCloud Drive, external disks) stay with Apple's Dock until you choose a view. macOS will then ask you for access.
+
+## Get Apple's Dock back
+
+A click with ⌥, ⌘, ⌃ or ⇧, a long press or a right-click keep Apple's behavior. The switch at the top of the window pauses mDOCK. If you quit mDOCK, the Dock works as before.
+
+## Settings
+
+Light, dark or automatic appearance; language; highly legible font; text size from 100 to 150%; interface size from 90 to 150% (⌥ + and ⌥ −); animation effects; open at login; updates.
+
+The effects turn themselves off when the Mac reduces motion.
+
+## If it does not respond
+
+- **The click still opens Apple's grid.** Check the switch in the window, then the Accessibility permission. If it is already on, turn mDOCK off and on again in the list.
+- **A folder stayed with Apple's Dock.** It holds mostly documents, or macOS protects it. Choose a view in the window.
+- **The arc does not appear.** It needs a Dock at the bottom of the screen; on the side, mDOCK opens the drawers.
+
+Settings are in `~/Library/Application Support/mDOCK`.

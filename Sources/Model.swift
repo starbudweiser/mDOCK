@@ -1,0 +1,107 @@
+// mDOCK — état partagé : réglages, lancements comptés, dossiers du Dock, applis ouvertes.
+import AppKit
+import ServiceManagement
+import SwiftUI
+
+enum Brand {
+    static let name = "mDOCK"
+    static let color = Socle.dynamic(dark: (0.596, 0.847, 0.890, 1), light: (0.086, 0.376, 0.431, 1))
+}
+
+struct FolderRow: Identifiable, Equatable {
+    let name: String, path: String, apps: Int, isApps: Bool
+    var id: String { path }
+    static func read(_ f: DockFolder) -> FolderRow {
+        let s = Catalog.isGuarded(f.path) ? (apps: 0, isApps: false) : Catalog.survey(f.path)
+        return FolderRow(name: f.name, path: f.path, apps: s.apps, isApps: s.isApps)
+    }
+}
+
+@MainActor
+final class Model: ObservableObject {
+    static let shared = Model()
+    @Published var config = Config() { didSet { if config != oldValue { changed(oldValue) } } }
+    @Published var showSettings = false
+    @Published var trusted = false
+    @Published var atLogin = false
+    @Published var shownZoom = 1.0
+    @Published private(set) var folders: [FolderRow] = []
+    var usage = Usage()
+    var lastTheme: [String: String] = [:]       // dernier tiroir ouvert, le temps de la session
+    var preview = false                         // captures et essais : aucun effet sur le système
+    private static let icons = DispatchQueue(label: "mDOCK icônes", qos: .utility)     // une icône à la fois, sans presser
+    private var saving: DispatchWorkItem?, savingUsage: DispatchWorkItem?
+
+    var isDark: Bool { config.theme == .dark || config.theme == .auto && UserDefaults.standard.string(forKey: "AppleInterfaceStyle") == "Dark" }
+    /// Identifiants des applis ouvertes, lus à chaque ouverture du panneau.
+    var running: Set<String> { Set(NSWorkspace.shared.runningApplications.compactMap { $0.isTerminated ? nil : $0.bundleIdentifier }) }
+
+    func kind(for f: FolderRow) -> ViewKind { config.folders[f.path] ?? Catalog.automatic(apps: f.apps, isApps: f.isApps) }
+
+    private func changed(_ old: Config) {
+        L.force(config.language); Fonts.apply(config.legibleFont)
+        guard !preview else { return }
+        saving?.cancel()
+        let w = DispatchWorkItem { MainActor.assumeIsolated { Model.shared.config.save() } }
+        saving = w; DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: w)
+        if old.theme != config.theme { applyTheme() }
+        if old.language != config.language { AppDelegate.shared?.languageChanged() }
+        if old.enabled != config.enabled { Presence.shared.update(); watch() }
+        if old.folders != config.folders { tellWatcher() }
+        if old.textScale != config.textScale || old.zoom != config.zoom || old.legibleFont != config.legibleFont || old.language != config.language {
+            DispatchQueue.main.async { AppDelegate.shared?.applySize() }
+        }
+    }
+    /// Une appli vient de s'ouvrir, par mDOCK ou autrement.
+    func noteLaunch(_ id: String) { usage.launches[id, default: 0] += 1; saveUsage() }
+    func saveNow() { saving?.cancel(); savingUsage?.cancel(); if !preview { config.save(); usage.save() } }
+    func saveUsage() {
+        guard !preview else { return }
+        savingUsage?.cancel()
+        let w = DispatchWorkItem { MainActor.assumeIsolated { Model.shared.usage.save() } }
+        savingUsage = w; DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: w)
+    }
+
+    /// Relit les dossiers posés dans le Dock (au démarrage, à l'ouverture de la fenêtre, et quand le Dock change).
+    func readDock() {
+        guard trusted, !preview else { return }
+        DispatchQueue.global(qos: .utility).async {
+            let rows = DockAX.folders().map(FolderRow.read)
+            DispatchQueue.main.async { MainActor.assumeIsolated { let m = Model.shared; if m.folders != rows { m.folders = rows }; m.tellWatcher(); m.warm() } }
+        }
+    }
+    func setFolders(_ rows: [FolderRow]) { folders = rows }
+    private func tellWatcher() { DockWatcher.shared.update(Dictionary(folders.map { ($0.path, kind(for: $0) != .apple) }, uniquingKeysWith: { a, _ in a })) }
+    /// Prépare les icônes des dossiers à tiroirs, en tâche de fond : la première ouverture est aussi rapide que les suivantes.
+    private func warm() {
+        let c = config, paths = folders.filter { kind(for: $0) != .apple && $0.apps > 0 }.map(\.path), scales = Set(NSScreen.screens.map(\.backingScaleFactor)), z = CGFloat(c.zoom)
+        let kinds = Dictionary(folders.map { ($0.path, kind(for: $0)) }, uniquingKeysWith: { a, _ in a })
+        for p in paths { for i in Catalog.shared.items(in: p, c) { Self.icons.async {
+            let size: CGFloat = switch kinds[p] { case .drawers: 28; case .blocks: 40; case .arc: 42; default: 52 }
+            for s in scales { _ = Icons.shared.image(i.path, points: (size * z).rounded(), scale: s, stamp: i.changed) }
+        } } }
+    }
+
+    /// Met l'écoute du Dock en accord avec le réglage et l'autorisation.
+    func watch() {
+        guard !preview else { return }
+        trusted = AXIsProcessTrusted()
+        if config.enabled && trusted { if DockWatcher.shared.start() { readDock() } } else { DockWatcher.shared.stop(); PanelController.shared.close() }
+    }
+
+    func applyTheme() { Socle.apply(config.theme == .light ? .light : config.theme == .dark ? .dark : .system) }
+    func refreshSystem() {
+        let now = AXIsProcessTrusted()
+        if now != trusted || (now && config.enabled && !DockWatcher.shared.isRunning) { watch() } else if now { readDock() }
+        trusted = now; atLogin = SMAppService.mainApp.status == .enabled
+    }
+    func setLogin(_ on: Bool) {
+        do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } } catch {
+            NSLog("mDOCK : ouverture au démarrage : \(error.localizedDescription)")
+            SMAppService.openSystemSettingsLoginItems()
+        }
+        atLogin = SMAppService.mainApp.status == .enabled
+    }
+    func askAccessibility() { _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary) }
+    func zoom(_ step: Int) { config.zoom = InterfaceZoom.next(from: shownZoom, step: step, in: InterfaceZoom.available(in: Sizes.area, base: Sizes.base)) }
+}

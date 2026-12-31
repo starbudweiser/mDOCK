@@ -1,0 +1,75 @@
+# mDOCK : guide d'utilisation
+
+## Installer
+
+1. Ouvrez mDOCK. Son icône apparaît dans la barre des menus, avec une bulle d'accueil.
+2. Cliquez sur **Autoriser**, puis activez mDOCK dans Réglages Système › Confidentialité et sécurité › Accessibilité. Si le Dock ne réagit pas dans les secondes qui suivent, ouvrez une fois la fenêtre de mDOCK.
+3. Cliquez sur un dossier d'applis dans le Dock.
+
+Sans cette autorisation, mDOCK ne peut pas savoir où sont vos dossiers ni répondre à votre clic. Il ne lit ni vos fenêtres ni ce que vous tapez ailleurs.
+
+## Ouvrir une appli
+
+| Vue | À choisir quand |
+| --- | --- |
+| **Tiroirs** | vous avez beaucoup d'applis, ou oublié un nom. Survolez un thème, ses applis s'affichent avec ce qu'elles font. |
+| **Quartiers** | vous voulez tout voir d'un coup. Chaque thème a son bloc. |
+| **Arc** | vous connaissez le geste. Visez un thème autour du Dock, puis l'appli derrière. Dix applis par thème au plus ; au-delà, les neuf plus ouvertes et un bouton « … » vers le tiroir. |
+| **Grille** | le dossier est petit. Les sous-dossiers s'ouvrent dans le même panneau. |
+
+Les trois boutons en haut à droite du panneau changent de vue. mDOCK retient le choix pour ce dossier.
+
+Un point vert signale une appli déjà ouverte. Une teinte passagère signale une appli mise à jour depuis votre dernière visite.
+
+## Chercher
+
+Tapez dès que le panneau est ouvert. La recherche porte sur le nom, la description et le thème, sans tenir compte des accents.
+
+| Touche | Effet |
+| --- | --- |
+| ↑ ↓ | appli suivante ou précédente |
+| ← → | thème suivant ou précédent, si la recherche est vide |
+| Entrée | ouvrir l'appli désignée |
+| ⇥ | vue suivante |
+| Échap | effacer la recherche, puis fermer |
+
+⌘ clic sur une appli la montre dans le Finder.
+
+## Ouvrir un fichier avec la bonne appli
+
+Tenez un fichier un instant au-dessus d'un dossier du Dock. Le panneau s'ouvre et n'éclaire que les applis capables de lire ce fichier. Déposez-le sur l'une d'elles. Lâché ailleurs, le fichier ne bouge pas.
+
+Lâché sur l'icône du dossier elle-même, le fichier y est rangé par le Dock d'Apple, comme d'habitude.
+
+## Ranger
+
+mDOCK propose un thème pour chaque appli, d'après sa catégorie et les fichiers qu'elle ouvre. Pour corriger :
+
+- dans les tiroirs, glissez une appli sur un autre thème ;
+- glissez un thème plus haut ou plus bas pour changer l'ordre ;
+- clic droit sur une appli : **Ranger dans**, **Nouveau thème…**, **Modifier la description…**, **Rétablir le rangement proposé** ;
+- clic droit sur un thème : **Renommer le thème…**.
+
+## Choisir quels dossiers mDOCK ouvre
+
+Cliquez sur l'icône de la barre des menus. La fenêtre liste vos dossiers du Dock avec un menu pour chacun. **Dock d'Apple** rend le dossier à macOS. **Rétablir** revient aux vues proposées.
+
+Les dossiers que macOS protège (Téléchargements, Documents, iCloud Drive, disques externes) restent au Dock d'Apple tant que vous ne choisissez pas une vue. macOS vous demandera alors l'accès.
+
+## Retrouver le Dock d'Apple
+
+Un clic avec ⌥, ⌘, ⌃ ou ⇧, un appui prolongé ou un clic droit gardent le comportement d'Apple. L'interrupteur en haut de la fenêtre met mDOCK en pause. Si vous quittez mDOCK, le Dock répond comme avant.
+
+## Réglages
+
+Apparence claire, sombre ou automatique ; langue ; police très lisible ; taille du texte de 100 à 150 % ; taille de l'interface de 90 à 150 % (⌥ + et ⌥ −) ; effets d'animation ; ouverture au démarrage ; mises à jour.
+
+Les effets se coupent d'eux-mêmes si le Mac réduit les animations.
+
+## Si ça ne répond pas
+
+- **Le clic ouvre encore la grille d'Apple.** Vérifiez l'interrupteur de la fenêtre, puis l'autorisation d'accessibilité. Si elle est déjà active, désactivez puis réactivez mDOCK dans la liste.
+- **Un dossier est resté au Dock d'Apple.** Il contient surtout des documents, ou macOS le protège. Choisissez une vue dans la fenêtre.
+- **L'arc n'apparaît pas.** Il demande un Dock en bas de l'écran ; sur le côté, mDOCK ouvre les tiroirs.
+
+Les réglages sont dans `~/Library/Application Support/mDOCK`.
