@@ -16,6 +16,8 @@ final class SearchField: NSTextField {
 final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
     static let private_ = NSPasteboard.PasteboardType("fr.stephan.mdock.app")
     let look: Look, title: String, path: String, room: CGSize, running: Set<String>, seen: Double?, canGoBack: Bool
+    static let allPath = "*"    // toutes les applis du Mac, ouvertes au raccourci
+    var isAll: Bool { path == Self.allPath }
     let views: [ViewKind]       // vues proposées : sans l'arc quand le Dock n'est pas en bas
     private(set) var items: [Item], groups: [(theme: AppTheme, items: [Item])] = []
     private(set) var kind: ViewKind
@@ -95,8 +97,11 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
             c.show(shown) { look.line(shown, f, look.strong, in: $0) }; v.addSubview(c); x += w + gap
         }
         guard search else { return }
-        let bw = look.p(32), sw = bw * CGFloat(views.count) + look.p(4), side = look.p(26)
-        let bar = plate(CGRect(x: end - sw, y: y, width: sw, height: h), look.sunken, look.rControl, in: v)
+        let bw = look.p(32), key = Model.shared.config.shortcut, kf = look.font(12), side = look.p(26)
+        let sw = isAll ? (key == .off ? -gap : look.width(key.label, kf) + look.p(14)) : bw * CGFloat(views.count) + look.p(4)
+        let kh = look.q(22), bar = isAll ? plate(CGRect(x: end - max(0, sw), y: y + (h - kh) / 2, width: max(0, sw), height: kh), look.fill, look.rTile, in: v)
+                                         : plate(CGRect(x: end - sw, y: y, width: sw, height: h), look.sunken, look.rControl, in: v)
+        if isAll, key != .off { let c = Caption(bar.bounds, look); c.show(key.label) { look.line(key.label, kf, look.muted, in: $0, .center) }; bar.addSubview(c) }
         switchPill.backgroundColor = look.selected.cgColor; switchPill.cornerRadius = look.rControl - look.p(2); bar.layer?.addSublayer(switchPill)
         for (i, k) in views.enumerated() {
             let g = Glyph(CGRect(x: look.p(2) + CGFloat(i) * bw, y: (h - side) / 2, width: bw, height: side), look, k.symbol, side: 15, label: L.t("view." + k.rawValue))
@@ -128,7 +133,38 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
 
     // MARK: Tiroirs
 
+    /// Toutes les applis : thèmes à gauche, grille à droite, à taille fixe (maquettes/toutes.html).
+    private func everything() {
+        let pad = look.p(14), W = min(look.q(930), room.width), H = min(look.q(580), room.height), nav = look.q(230)
+        let top = pad + look.q(30) + look.p(8), foot = look.p(8) + look.q(18) + look.p(10), body = H - top - foot
+        card.setFrameSize(CGSize(width: W, height: H))
+        header(in: card, x: pad, y: pad, width: W - 2 * pad, title: nil, search: true)
+        let rowH = min(look.q(30), (body / CGFloat(max(1, groups.count))).rounded(.down)), rx = look.p(6)
+        let box = FlipView(frame: CGRect(x: 0, y: top, width: nav, height: body)); box.wantsLayer = true; card.addSubview(box)
+        pill.backgroundColor = look.selected.cgColor; pill.cornerRadius = look.rTile; box.layer?.addSublayer(pill)
+        for (i, g) in groups.enumerated() {
+            let r = ThemeRow(CGRect(x: rx, y: CGFloat(i) * rowH, width: nav - 2 * rx, height: rowH), look, g.theme, count: g.items.count)
+            r.action = { [weak self] _, _ in self?.setQuery("", then: g.theme.id) }; box.addSubview(r); themeRows.append(r)
+        }
+        ring = FlipView(frame: CGRect(x: nav, y: top, width: W - nav, height: body)); ring?.wantsLayer = true; ring?.layer?.masksToBounds = true; card.addSubview(ring!)
+        _ = plate(CGRect(x: 0, y: top + body, width: W, height: 0.5), look.line, 0, in: card)
+        footer(y: top + body + look.p(8), width: W)
+    }
+    private func fillGrid(_ shown: [Item]) {
+        guard let ring else { return }
+        ring.subviews.forEach { $0.removeFromSuperview() }
+        cells = []; hot = nil; list = nil
+        guard !shown.isEmpty else { empty(in: ring); return }
+        let px = look.p(8), gap = look.p(4), r = CGRect(x: px, y: look.p(4), width: ring.bounds.width - 2 * px, height: ring.bounds.height - look.p(4))
+        let n = max(1, Int((r.width + gap) / (look.q(96) + gap))), cw = ((r.width - CGFloat(n - 1) * gap) / CGFloat(n)).rounded(.down)
+        let ch = look.p(8 + 52 + 3) + look.q(45) + look.p(6), some = Array(shown.prefix(120))       // au-delà, on précise sa recherche
+        let d = scroller(r, content: CGFloat((some.count + n - 1) / n) * (ch + gap) - gap + look.p(10), in: ring)
+        for (i, item) in some.enumerated() {
+            add(Tile(CGRect(x: CGFloat(i % n) * (cw + gap), y: CGFloat(i / n) * (ch + gap), width: cw, height: ch), look, item, icon: 52, lines: 3, top: 8, size: 11.5, isRunning: isRunning(item)), to: d)
+        }
+    }
     private func drawers() {
+        if isAll { everything(); return }
         let pad = look.p(14), W = min(look.q(724), room.width), top = pad + look.q(30) + look.p(12), nav = look.q(230), gap = look.p(12)
         let rowH = look.q(36), chrome = top + look.p(12) + look.q(18) + pad
         let H = min(max(look.q(390) + 2 * look.p(6), rowH * CGFloat(groups.count)), room.height - chrome)
@@ -147,6 +183,7 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
         footer(y: top + H + look.p(12), width: W)
     }
     private func fillList(_ shown: [Item]) {
+        if isAll { fillGrid(shown); return }
         guard let ring else { return }
         ring.subviews.forEach { $0.removeFromSuperview() }
         cells = []; hot = nil
@@ -319,7 +356,7 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
     var entrance: [NSView] {
         switch kind {
         case .blocks: var seen: [NSView] = []; for c in cells { if let b = c.superview, seen.last !== b { seen.append(b) } }; return seen
-        case .drawers: return Array(cells)
+        case .drawers: return isAll ? [] : Array(cells)
         case .arc: return ring?.subviews ?? []
         case .grid, .apple: return cells
         }
@@ -366,7 +403,7 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
         if kind == .drawers || kind == .arc {
             openTheme(themeID, animated: !first && matches == nil)
             let with = Set((matches ?? []).map(\.theme))
-            Motion.dim(themeRows + arcThemes) { v in active && !with.contains((v as? ThemeRow)?.theme.id ?? (v as? ArcTheme)?.theme.id ?? "") }
+            Motion.dim(themeRows + arcThemes) { v in active && !isAll && !with.contains((v as? ThemeRow)?.theme.id ?? (v as? ArcTheme)?.theme.id ?? "") }
         } else { Motion.dim(cells) { v in active && !keys.contains((v as? Cell)?.item?.path ?? "") } }
         choose(active ? cells.firstIndex { $0.item?.path == matches?.first?.path } : nil)
         say(nil)
@@ -388,6 +425,14 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
         guard let left, let right else { return }
         let bold = look.font(12, .semibold), plain = look.font(12), s = NSMutableAttributedString(); var r = ""
         func put(_ t: String, _ f: NSFont, _ c: NSColor) { s.append(NSAttributedString(string: t, attributes: [.font: f, .foregroundColor: c])) }
+        if isAll {
+            if let i = i ?? (matches != nil ? cells.first { $0.picked }?.item : nil) {
+                put(i.name, bold, look.strong); put("  " + (i.note.isEmpty ? groups.first { $0.theme.id == i.theme }?.theme.name ?? "" : i.note), plain, look.muted)
+            } else { put(matches != nil ? found : L.t("total", items.count, groups.count), plain, look.muted) }
+            r = L.t("all.keys")
+            left.show(s.string) { look.line(s, in: $0) }; right.show(r) { look.line(r, plain, look.muted, in: $0, .right) }
+            return
+        }
         if let i {
             put(i.name, bold, look.strong); if !i.note.isEmpty { put("  " + i.note, plain, look.muted) }
             r = [i.kind == .app ? theme : L.t("kind.folder"), isRunning(i) ? L.t("open") : nil, isFresh(i) ? L.t("fresh") : nil].compactMap { $0 }.joined(separator: " · ")
@@ -468,12 +513,12 @@ final class Board: NSView, NSTextFieldDelegate, NSDraggingSource {
         switch s {
         case #selector(moveUp(_:)): step(0, -1)
         case #selector(moveDown(_:)): step(0, 1)
-        case #selector(moveLeft(_:)) where bare: kind == .drawers || kind == .arc ? turn(-1) : step(-1, 0)
-        case #selector(moveRight(_:)) where bare: kind == .drawers || kind == .arc ? turn(1) : step(1, 0)
-        case #selector(insertTab(_:)) where kind != .grid: PanelController.shared.cycle(1)
-        case #selector(insertBacktab(_:)) where kind != .grid: PanelController.shared.cycle(-1)
+        case #selector(moveLeft(_:)) where bare: !isAll && (kind == .drawers || kind == .arc) ? turn(-1) : step(-1, 0)
+        case #selector(moveRight(_:)) where bare: !isAll && (kind == .drawers || kind == .arc) ? turn(1) : step(1, 0)
+        case #selector(insertTab(_:)) where kind != .grid: isAll ? turn(1) : PanelController.shared.cycle(1)
+        case #selector(insertBacktab(_:)) where kind != .grid: isAll ? turn(-1) : PanelController.shared.cycle(-1)
         case #selector(insertNewline(_:)): if let pick, cells.indices.contains(pick) { run(cells[pick], CGPoint(x: cells[pick].bounds.midX, y: cells[pick].bounds.midY)) } else { NSSound.beep() }
-        case #selector(cancelOperation(_:)): if !query.isEmpty { setQuery("") } else if canGoBack { PanelController.shared.back() } else { PanelController.shared.close() }
+        case #selector(cancelOperation(_:)): if !query.isEmpty && !isAll { setQuery("") } else if canGoBack { PanelController.shared.back() } else { PanelController.shared.close() }
         default: return false
         }
         return true

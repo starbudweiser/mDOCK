@@ -75,6 +75,7 @@ final class Presence: NSObject {
         let menu = NSMenu(); menu.autoenablesItems = false
         menu.add(L.t(m.config.enabled ? "menu.pause" : "menu.resume")) { self.m.config.enabled.toggle() }
         menu.addItem(.separator())
+        menu.add(L.t("all.title") + (m.config.shortcut == .off ? "" : "  " + m.config.shortcut.label)) { PanelController.shared.toggleAll() }
         menu.add(L.t("menu.folders")) { AppDelegate.shared?.showMain() }
         menu.add(L.t("settings"), key: ",") { self.m.showSettings = true; AppDelegate.shared?.showMain() }
         menu.add(L.t("menu.update")) { UpdateEngine.shared.checkNow() }

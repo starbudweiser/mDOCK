@@ -49,6 +49,22 @@ enum Themes {
         return "other"
     }
 
+    /// Applis que ni la liste connue ni leur catégorie ne rangent bien : reconnues à leur nom de fichier.
+    private static let names: [(String, String)] = [
+        ("video", "After Effects|Premiere|Media Encoder|DaVinci|Fusion|Blackmagic RAW|Proxy Generator|Compressor|BetterStabilizer|VideoDenoise|Blackmagic Remote|OBS|IINA|VLC|LUMIX|HyperFrames|b\\.tv|Camo|Bezel|Plex|Prime Video|^TV$|QuickTime|SplitScreen|Google Flow|AirServer"),
+        ("image", "Photoshop|Illustrator|InDesign|Lightroom|Bridge|Dimension|Substance|Character Animator|Animate|DNG|Blender|Cinema 4D|Maxon|Layout|Modeler|Blockbench|Silo|FBX|Meshy|Photo|HeliconFocus|Zerene|Photomatix|Image|Meta[Ii]mage|OmniGraffle|Fonts?|PopChar|FontDoctor|Color|Paletton|Pixel|Freeform|Preview|Avatar|Aspect Ratio|Name[Tt]hat|SkyORB|set\\.a\\.light|Godox|Broidery|OverPicture|Un\\.tablo|Spell Book"),
+        ("sound", "Audition|Fairlight|iZotope|RX 1|Neural Mix|SomaFM|Swinsian|Music|Podcasts|myTuner|VoiceMemos|MacWhisper|SpeakMe"),
+        ("code", "Xcode|Visual Studio|CotEditor|iTerm|^Terminal|Python|Py Editor|IDLE|Hopper|Claude|Gemini|Antigravity|Script Editor|Developer|Poedit|PlistEdit|Grapher|Userscripts|Tampermonkey|Unity"),
+        ("chat", "Discord|Signal|Telegram|Teams|Mail|Messages|FaceTime|^Phone|Contacts"),
+        ("text", "Pages|Numbers|Keynote|Notion|Notes|TextEdit|Acrobat|PdfCraft|Stickies|Google Docs|Google Sheets|Google Slides|Dictionary|Books|Journal|Innvoice"),
+        ("web", "Safari|Brave|Transmit|VNC|Remote Desktop|Speedtest|Wayback|Google Cloud|Screen Sharing|NZBVortex"),
+        ("game", "Chess|Steam|Games|Mania|Trackmania|TmForever|Oblivion|GTA|CrossOver"),
+        ("life", "Calendar|Reminders|Clock|Maps|Home|Weather|News|Stocks|FindMy|Family Link|LCL|eBay|Amazon|Pronote|TwoNav|Ventusky|^Land$|Tips"),
+        ("file", "Burn|balenaEtcher|macUSB|USBclean|Disk Utility|Archive|Name Mangler|Time Machine|Stellar|Parcel|Mist|BatChmod|Chmod|Migration|Drop"),
+        ("tool", "Amphetamine|Activity Monitor|Console|System|App Store|Apps|Automator|Calculator|Siri|Shortcuts|Passwords|AirPort|Bluetooth|ColorSync|Magnifier|Print|Screenshot|VoiceOver|Digital Color|Mission|iPhone Mirroring|Control Center|Loupedeck|logioptions|HotKey|Key Codes|Gas Mask|PrefEdit|Short Menu|SFMenuBar|Black Out|Apple Configurator|AJA|Disk Speed|Exporter|mot de passe|Creative Cloud|FxFactory|aescripts|Mister Horse"),
+    ]
+    static func byName(_ name: String) -> String? { names.first { name.range(of: $0.1, options: .regularExpression) != nil }?.0 }
+
     /// Range les blocs en rangées pleines de `columns` colonnes ; les cases en trop vont au dernier bloc de la rangée.
     static func pack(_ counts: [Int], columns: Int) -> [[(index: Int, span: Int)]] {
         var rest = counts.enumerated().map { (index: $0.offset, span: min(columns, max(2, ($0.element + 1) / 2))) }, out: [[(index: Int, span: Int)]] = []

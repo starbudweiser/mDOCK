@@ -24,6 +24,12 @@ enum SelfTest {
         let order = Themes.ordered(c)
         check("ordre des thèmes", Array(order.prefix(2)) == ["sound", "u-1"] && order.last == "other" && Set(order).count == order.count && !order.contains("perdu") && order.count == Themes.ids.count + 1)
 
+        check("thème : au nom du fichier", Themes.byName("Adobe After Effects 2027") == "video" && Themes.byName("Xcode") == "code" && Themes.byName("Zzz") == nil)
+        check("applis internes écartées", Catalog.isInternal("Uninstall Adobe") && Catalog.isInternal("LogiPluginService") && !Catalog.isInternal("Notes"))
+        check("raccourcis", ShortcutChoice.allCases.filter { $0.key == nil } == [.off])
+        var sc = Config(); sc.shortcut = .f4
+        check("raccourci enregistré", (try? JSONDecoder().decode(Config.self, from: JSONEncoder().encode(sc)))?.shortcut == .f4)
+
         // Rangées pleines
         for counts in [[10, 8, 6, 10, 6, 3, 5, 8, 5, 6, 3], [1], [40, 2, 2], [3, 3, 3, 3, 3], [70], [5, 1, 30, 12, 7, 2, 2]] { for w in [12, 10, 8, 6, 4] {
             let p = Themes.pack(counts, columns: w)
@@ -196,9 +202,9 @@ enum Capture {
         Socle.brand(Brand.name, color: Brand.color); m.applyTheme()
         let hidden = Set((env["MDOCK_SKIP"] ?? "").split(separator: ",").map(String.init))      // captures publiques : applis à taire
         let part = screen.split(separator: ":", maxSplits: 1).map(String.init), scale: CGFloat = CGFloat(env["MDOCK_SCALE"].flatMap(Double.init) ?? 2)
-        if let kind = ViewKind(rawValue: part[0]) {
-            let dir = folder ?? NSHomeDirectory() + "/Applications/Applications Personnelles", look = Look(dark: theme != "sand", zoom: CGFloat(c.zoom), text: CGFloat(c.textScale), scale: scale)
-            let b = Board(look: look, title: env["MDOCK_TITLE"] ?? (dir as NSString).lastPathComponent, path: dir, items: Catalog.shared.items(in: dir, c).filter { !hidden.contains($0.key) }, kind: kind, room: CGSize(width: 3420, height: 1300), running: m.running, seen: nil, theme: env["MDOCK_THEME"], canGoBack: false)
+        if let kind = ViewKind(rawValue: part[0] == "all" ? "drawers" : part[0]) {
+            let all = part[0] == "all", dir = all ? Board.allPath : folder ?? NSHomeDirectory() + "/Applications/Applications Personnelles", look = Look(dark: theme != "sand", zoom: CGFloat(c.zoom), text: CGFloat(c.textScale), scale: scale)
+            let b = Board(look: look, title: env["MDOCK_TITLE"] ?? (dir as NSString).lastPathComponent, path: dir, items: (all ? Catalog.shared.allApps(c) : Catalog.shared.items(in: dir, c)).filter { !hidden.contains($0.key) }, kind: kind, room: CGSize(width: 3420, height: 1300), running: m.running, seen: nil, theme: env["MDOCK_THEME"], canGoBack: false, views: all ? [] : ViewKind.themed)
             if part.count > 1 { b.setQuery(part[1]) }
             let margin: CGFloat = 30, size = CGSize(width: b.card.frame.width + 2 * margin, height: b.card.frame.height + 2 * margin)
             b.frame = CGRect(origin: .zero, size: size); b.card.setFrameOrigin(CGPoint(x: margin, y: margin))
@@ -276,7 +282,7 @@ enum Trial {
         return r == KERN_SUCCESS ? Double(i.phys_footprint) / 1_048_576 : -1
     }
     static func open(_ name: String) {
-        guard let f = DockAX.folders().first(where: { $0.name == name }) else { Trace.log("dossier absent du Dock : \(name)"); return }
+        guard let f = name == Board.allPath ? DockFolder(name: L.t("all.title"), path: Board.allPath, frame: .zero) : DockAX.folders().first(where: { $0.name == name }) else { Trace.log("dossier absent du Dock : \(name)"); return }
         let n = ProcessInfo.processInfo.environment["MDOCK_CYCLE"].flatMap(Int.init) ?? 0
         Trace.log(String(format: "au départ : %.1f Mo", memory()))
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MainActor.assumeIsolated { n == 0 ? PanelController.shared.open(f) : cycle(f, 1, n) } }

@@ -20,6 +20,12 @@ enum L {
     // [fr, en, es, it]
     static let table: [String: [String]] = [
         // Panneau
+        "all.title": ["Toutes les applis", "All apps", "Todas las apps", "Tutte le app"],
+        "all.keys": ["↩ ouvrir · esc fermer", "↩ open · esc close", "↩ abrir · esc cerrar", "↩ apri · esc chiudi"],
+        "key.space": ["Espace", "Space", "Espacio", "Spazio"],
+        "shortcut.none": ["Aucun", "None", "Ninguno", "Nessuna"],
+        "set.shortcutHint": ["raccourci clavier", "keyboard shortcut", "atajo de teclado", "scorciatoia da tastiera"],
+        "set.shortcutTaken": ["raccourci déjà pris", "shortcut already taken", "atajo ya en uso", "scorciatoia già in uso"],
         "search": ["Rechercher", "Search", "Buscar", "Cerca"],
         "search.hint": ["Nom ou usage : « silence », « convertir »…", "Name or use: “silence”, “convert”…", "Nombre o uso: «silencio», «convertir»…", "Nome o uso: «silenzio», «convertire»…"],
         "search.short": ["Nom ou usage", "Name or use", "Nombre o uso", "Nome o uso"],

@@ -32,6 +32,12 @@ Les trois boutons en haut à droite du panneau changent de vue. mDOCK retient le
 
 Un point vert signale une appli déjà ouverte. Une teinte passagère signale une appli mise à jour depuis votre dernière visite.
 
+## Toutes les applis du Mac
+
+Tapez ⌥⌘A, où que vous soyez : un panneau s'ouvre au centre de l'écran avec les applis des dossiers Applications, rangées par thème. Les thèmes sont à gauche, les applis à droite. Tapez un nom ou un usage pour chercher, déplacez-vous avec les flèches, ouvrez avec ↩ et fermez avec Échap.
+
+Le raccourci se change dans les réglages : ⌥⌘A, ⌃⌥Espace, F4 ou aucun. Avec F4, il peut falloir maintenir la touche fn. Le menu de l'icône mDOCK ouvre aussi ce panneau.
+
 ## Chercher
 
 Tapez dès que le panneau est ouvert. La recherche porte sur le nom, la description et le thème, sans tenir compte des accents.

@@ -61,11 +61,33 @@ final class Catalog {
             return Item(key: target.path, name: shown, path: url.path, target: target, kind: dir ? .folder : .file, theme: "other", note: "", changed: 0, documents: [], extensions: [])
         }
         let i = info(target), key = i.id ?? target.path, k = i.id.flatMap { known[$0] }
-        let guess = Themes.guess(known: k?.t, category: i.category, documents: i.documents, schemes: i.schemes)
+        let guess = k?.t ?? Themes.byName(target.deletingPathExtension().lastPathComponent)
+            ?? Themes.guess(known: nil, category: i.category, documents: i.documents, schemes: i.schemes)
         let chosen = c.themeOf[key].flatMap { Themes.ids.contains($0) || c.themeNames[$0] != nil ? $0 : nil }
         let row = L.codes.firstIndex(of: L.code) ?? 1
         return Item(key: key, name: shown, path: url.path, target: target, kind: .app, theme: chosen ?? guess, note: c.notes[key] ?? k.map { $0.d[row] } ?? "",
                     changed: i.stamp, documents: i.documents, extensions: i.extensions)
+    }
+    /// Toutes les applis du Mac (dossiers Applications, deux niveaux), sans doublons ni utilitaires internes.
+    func allApps(_ c: Config, roots: [String] = ["/Applications", "/System/Applications", NSHomeDirectory() + "/Applications"]) -> [Item] {
+        var seen = Set<String>(), out: [Item] = []
+        func walk(_ dir: URL, _ depth: Int) {
+            let urls = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.isDirectoryKey, .isSymbolicLinkKey, .isAliasFileKey], options: .skipsHiddenFiles)) ?? []
+            for u in urls.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
+                if u.pathExtension == "app" {
+                    let n = u.deletingPathExtension().lastPathComponent
+                    if !Self.isInternal(n), seen.insert(n.lowercased()).inserted, let i = item(u, c), i.kind == .app { out.append(i) }
+                } else if depth > 0 {
+                    let v = try? u.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+                    if v?.isDirectory == true, v?.isSymbolicLink != true { walk(u, depth - 1) }
+                }
+            }
+        }
+        for r in roots { walk(URL(fileURLWithPath: r), 2) }
+        return out.sorted(by: Self.before)
+    }
+    static func isInternal(_ name: String) -> Bool {
+        name.range(of: "LogiPluginService|nrc_|^ls(editor|interface)|feedback|CleanUp|GCClient|Color Printer|Team Render|c4dpy|^Commandline|Flash Player|Render Engine|Cleaner Tool|Downloader$|[Uu]ninstall|[Dd]ésinstall", options: .regularExpression) != nil
     }
     static func clean(_ s: String) -> String {
         for e in [".app", ".webloc"] where s.hasSuffix(e) { return String(s.dropLast(e.count)) }
@@ -117,7 +139,7 @@ final class Catalog {
 final class Icons {
     static let shared = Icons()
     private let cache = NSCache<NSString, CGImage>()
-    private init() { cache.totalCostLimit = 12 << 20 }
+    private init() { cache.totalCostLimit = 24 << 20 }
 
     private func key(_ path: String, _ px: Int, _ stamp: Double) -> NSString { "\(px)|\(stamp)|\(path)" as NSString }
     func image(_ path: String, points: CGFloat, scale: CGFloat, stamp: Double = 0) -> CGImage? {

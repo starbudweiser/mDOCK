@@ -113,6 +113,9 @@ struct SettingsSheet: View {
                 row(L.t("set.ax"), hint: L.t("set.axHint")) {
                     if m.trusted { Text(L.t("set.granted")).font(ui(13, .semibold)).foregroundStyle(C.success) } else { Button(L.t("set.grant")) { m.askAccess() }.buttonStyle(MatButton()) }
                 }
+                row(L.t("all.title"), hint: L.t(m.shortcutTaken ? "set.shortcutTaken" : "set.shortcutHint")) {
+                    Pick(label: L.t("all.title"), items: ShortcutChoice.allCases.map { ($0.rawValue, $0.label) }, selected: m.config.shortcut.rawValue) { m.config.shortcut = ShortcutChoice(rawValue: $0) ?? .optCmdA }
+                }
                 row(L.t("set.effects"), hint: L.t("set.effectsHint"), last: true) { Switch(label: L.t("set.effects"), on: m.config.effects) { m.config.effects.toggle() } }
             }
             group {

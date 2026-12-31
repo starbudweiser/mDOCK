@@ -25,6 +25,8 @@ Type to search by name or by use: "silence" finds the app that removes silences.
 
 mDOCK suggests a theme for each app from its category and the files it opens. Drag an app onto another theme to move it, or right-click it to move it, describe it or create a theme. Drag themes to reorder them.
 
+Press ⌥⌘A anywhere to get **every app on your Mac**, sorted by theme, with search.
+
 ## Install
 
 mDOCK needs macOS 14 or later. Download `mDOCK.zip` from the [latest release](https://github.com/starbudweiser/mDOCK/releases/latest), unzip it and move mDOCK to your Applications folder. The app is signed and notarized by Apple.
@@ -66,6 +68,8 @@ Tapez un nom ou un usage pour chercher. Tenez un fichier au-dessus d'un dossier 
 Pour l'installer, téléchargez `mDOCK.zip` dans la [dernière version](https://github.com/starbudweiser/mDOCK/releases/latest) et placez mDOCK dans le dossier Applications. Il se met ensuite à jour seul, sauf si vous le coupez dans les réglages.
 
 Le guide complet est dans [docs/GUIDE_UTILISATEUR.md](docs/GUIDE_UTILISATEUR.md). En PDF : [présentation](docs/mDOCK-presentation-FR-EN.pdf) et [guide](docs/mDOCK-guide-FR-EN.pdf).
+
+⌥⌘A, où que vous soyez, affiche **toutes les applis du Mac** rangées par thème, avec la recherche.
 
 ## Support / Soutenir
 

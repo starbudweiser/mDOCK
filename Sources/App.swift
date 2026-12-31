@@ -75,6 +75,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         UpdateEngine.shared.autoInstall = { MainActor.assumeIsolated { Model.shared.config.autoUpdate } }
         if !Self.isDev { UpdateEngine.shared.start() }
         m.watch()
+        Hotkey.shared.update()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { MainActor.assumeIsolated { Model.shared.warmAll() } }
+        if CommandLine.arguments.contains("--all") { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { MainActor.assumeIsolated { PanelController.shared.toggleAll() } } }
         if CommandLine.arguments.contains("--window") { showMain() }
         if CommandLine.arguments.contains("--settings") { m.showSettings = true; showMain() }
         if let i = CommandLine.arguments.firstIndex(of: "--open"), i + 1 < CommandLine.arguments.count { Trial.open(CommandLine.arguments[i + 1]) }

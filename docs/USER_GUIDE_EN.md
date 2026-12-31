@@ -32,6 +32,12 @@ The three buttons at the top right of the panel switch views. mDOCK remembers th
 
 A green dot marks an app that is already running. A brief tint marks an app updated since your last visit.
 
+## All the apps on your Mac
+
+Press ⌥⌘A from anywhere: a panel opens in the middle of the screen with the apps from your Applications folders, sorted by theme. Themes are on the left, apps on the right. Type a name or a use to search, move with the arrows, open with ↩ and close with Esc.
+
+You can change the shortcut in the settings: ⌥⌘A, ⌃⌥Space, F4 or none. With F4 you may need to hold fn. The mDOCK icon menu opens the same panel.
+
 ## Search
 
 Start typing as soon as the panel is open. The search covers name, description and theme, and ignores accents.

@@ -25,6 +25,7 @@ final class Model: ObservableObject {
     @Published var trusted = false { didSet { if trusted != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit(); Presence.shared.accessChanged() } } } }
     @Published var partial = false              // macOS 27.3 : accès donné à certaines apps seulement
     @Published var atLogin = false
+    @Published var shortcutTaken = false        // le raccourci choisi est refusé par macOS
     @Published var shownZoom = 1.0
     @Published private(set) var folders: [FolderRow] = [] { didSet { if !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
     var usage = Usage()
@@ -50,6 +51,7 @@ final class Model: ObservableObject {
         if old.language != config.language { AppDelegate.shared?.languageChanged() }
         if old.enabled != config.enabled { Presence.shared.update(); watch() }
         if old.folders != config.folders { tellWatcher() }
+        if old.enabled != config.enabled || old.shortcut != config.shortcut { Hotkey.shared.update() }
         if old.textScale != config.textScale || old.zoom != config.zoom || old.legibleFont != config.legibleFont || old.language != config.language {
             DispatchQueue.main.async { AppDelegate.shared?.applySize() }
         }
@@ -83,6 +85,13 @@ final class Model: ObservableObject {
             let sizes: [CGFloat] = switch kinds[p] { case .drawers, .blocks, .arc: [28, 40, 42]; default: [52] }
             for s in scales { for size in sizes { _ = Icons.shared.image(i.path, points: (size * z).rounded(), scale: s, stamp: i.changed) } }
         } } }
+    }
+
+    /// Lit toutes les applis et prépare leurs icônes en tâche de fond : le premier appel du raccourci répond aussitôt.
+    func warmAll() {
+        guard config.enabled, config.shortcut != .off else { return }
+        let z = CGFloat(config.zoom), scales = Set(NSScreen.screens.map(\.backingScaleFactor))
+        for i in Catalog.shared.allApps(config) { Self.icons.async { for s in scales { _ = Icons.shared.image(i.path, points: (52 * z).rounded(), scale: s, stamp: i.changed) } } }
     }
 
     /// Met l'écoute du Dock en accord avec le réglage et l'autorisation.

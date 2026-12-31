@@ -45,6 +45,10 @@ final class PanelController: NSObject, NSWindowDelegate {
     /// Dernière durée entre le clic et l'affichage, en millisecondes (essais).
     private(set) var lastOpening = 0.0
 
+    /// Panneau de toutes les applis : au centre de l'écran du pointeur, sans icône du Dock.
+    func toggleAll() { toggle(DockFolder(name: L.t("all.title"), path: Board.allPath, frame: .zero)) }
+    private var isAll: Bool { folder?.path == Board.allPath }
+    private static func shrunk(_ r: CGRect) -> CGRect { r.insetBy(dx: r.width * 0.02, dy: r.height * 0.02).offsetBy(dx: 0, dy: -r.height * 0.02) }
     func toggle(_ f: DockFolder) { if isOpen, folder?.path == f.path { close() } else { open(f) } }
     func openForDrag(_ f: DockFolder) { guard !isOpen else { return }; open(f, drag: true) }
 
@@ -54,7 +58,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         let top = NSScreen.screens.first?.frame.maxY ?? 0
         icon = CGRect(x: f.frame.minX, y: top - f.frame.maxY, width: f.frame.width, height: f.frame.height)
         let at = CGPoint(x: icon.midX, y: icon.midY)
-        guard let s = NSScreen.screens.first(where: { $0.frame.insetBy(dx: -1, dy: -1).contains(at) }) ?? NSScreen.main else { return }
+        let all = f.path == Board.allPath, probe = all ? NSEvent.mouseLocation : at
+        guard let s = NSScreen.screens.first(where: { $0.frame.insetBy(dx: -1, dy: -1).contains(probe) }) ?? NSScreen.main else { return }
         screen = s; side = Placement.side(icon: icon, screen: s.frame); folder = f; byDrag = drag
         trail = [(f.name, f.path)]
         let w = BoardWindow(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -62,7 +67,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         w.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle, .stationary]; w.acceptsMouseMovedEvents = true; w.animationBehavior = .none
         w.title = "mDOCK · " + f.name; w.delegate = self
         window = w; closing = false
-        lay(theme: nil, from: icon)
+        lay(theme: nil, from: all ? nil : icon)
         if Trace.hidden { w.alphaValue = 0; w.ignoresMouseEvents = true; w.orderFrontRegardless() } else if drag { w.orderFrontRegardless() } else { w.makeKeyAndOrderFront(nil); board?.focusField() }
         CATransaction.flush()
         lastOpening = (CFAbsoluteTimeGetCurrent() - start) * 1000
@@ -76,20 +81,23 @@ final class PanelController: NSObject, NSWindowDelegate {
     /// Construit le contenu et cale la fenêtre dessus. `from` : rectangle d'où part l'animation (icône, ou panneau précédent).
     private func lay(theme: String?, from: CGRect?, query: String = "", refreshing: Bool = false) {
         guard let window, let screen, let here = trail.last, let folder else { return }
-        let c = m.config, room = Placement.room(icon: icon, screen: screen.frame, visible: screen.visibleFrame, side: side)
-        let items = Catalog.shared.items(in: here.path, c), nested = trail.count > 1
+        let c = m.config, room = isAll ? screen.visibleFrame.insetBy(dx: 12, dy: 12) : Placement.room(icon: icon, screen: screen.frame, visible: screen.visibleFrame, side: side)
+        let items = isAll ? Catalog.shared.allApps(c) : Catalog.shared.items(in: here.path, c), nested = trail.count > 1
         var kind = nested ? Catalog.automatic(apps: items.count) : m.config.folders[folder.path] ?? Catalog.automatic(apps: items.filter { $0.kind == .app }.count)
         if kind == .apple { kind = .grid }
+        if isAll { kind = .drawers }
         if kind == .arc && side != .bottom { kind = .drawers }        // l'arc s'appuie sur un Dock en bas
         var zoom = CGFloat(c.zoom)
         func make(_ z: CGFloat, _ k: ViewKind) -> Board {
             Board(look: Look(dark: m.isDark, zoom: z, text: CGFloat(c.textScale), scale: screen.backingScaleFactor), title: here.title, path: here.path, items: items, kind: k, room: room.size,
-                  running: m.running, seen: m.usage.seen[folder.path], theme: theme ?? m.lastTheme[here.path], canGoBack: nested, views: views)
+                  running: m.running, seen: m.usage.seen[folder.path], theme: theme ?? m.lastTheme[here.path], canGoBack: nested, views: isAll ? [] : views)
         }
         var b = make(zoom, kind)
         // Trop grand pour l'écran (petit écran, texte et interface agrandis) : on réduit, jamais on ne coupe.
         while (b.card.frame.width > room.width || b.card.frame.height > room.height) && zoom > 0.6 { zoom -= 0.1; b = make(zoom, kind) }
-        let frame = Placement.frame(b.card.frame.size, icon: icon, room: room, side: side), start = from ?? frame
+        let size = b.card.frame.size
+        let frame = isAll ? CGRect(x: (room.midX - size.width / 2).rounded(), y: (room.midY - size.height / 2).rounded(), width: size.width, height: size.height) : Placement.frame(size, icon: icon, room: room, side: side)
+        let start = from ?? (isAll && !refreshing ? Self.shrunk(frame) : frame)
         let all = frame.insetBy(dx: -46, dy: -46).union(start).integral
         b.card.setFrameOrigin(CGPoint(x: frame.minX - all.minX, y: all.maxY - frame.maxY))
         window.setFrame(all, display: false)
@@ -97,7 +105,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         window.contentView = b; board = b
         if !query.isEmpty { b.setQuery(query) }
         if refreshing { return }
-        if from != nil { Motion.grow(b.card, from: CGRect(x: start.minX - all.minX, y: all.maxY - start.maxY, width: start.width, height: start.height)) }
+        if from != nil || isAll { Motion.grow(b.card, from: CGRect(x: start.minX - all.minX, y: all.maxY - start.maxY, width: start.width, height: start.height)) }
         Motion.cascade(b.entrance, step: b.kind == .arc ? 0.02 : 0.04)
     }
     private var shown: CGRect? { guard let window, let board else { return nil }; let f = board.card.frame; return CGRect(x: window.frame.minX + f.minX, y: window.frame.maxY - f.maxY, width: f.width, height: f.height) }
@@ -156,7 +164,8 @@ final class PanelController: NSObject, NSWindowDelegate {
         guard isOpen, let window, let board else { return }
         closing = true; stopWatching()
         if let id = trail.last?.path { m.lastTheme[id] = board.themeID }
-        let r = CGRect(x: icon.minX - window.frame.minX, y: window.frame.maxY - icon.maxY, width: icon.width, height: icon.height)
+        let to = isAll ? Self.shrunk(shown ?? icon) : icon
+        let r = CGRect(x: to.minX - window.frame.minX, y: window.frame.maxY - to.maxY, width: to.width, height: to.height)
         window.ignoresMouseEvents = true
         Motion.shrink(board.card, to: r) { [weak self, weak window] in if self?.window === window { self?.discard() } }
     }

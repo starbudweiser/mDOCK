@@ -26,6 +26,7 @@ struct Config: Codable, Equatable {
     var textScale = 1.0
     var zoom = 1.0
     var autoUpdate = true
+    var shortcut = ShortcutChoice.optCmdA    // panneau de toutes les applis
     var setupDone = false
 
     init() {}
@@ -39,6 +40,7 @@ struct Config: Codable, Equatable {
         effects = get(.effects, d.effects); theme = get(.theme, d.theme); language = get(.language, d.language)
         legibleFont = get(.legibleFont, d.legibleFont); textScale = get(.textScale, d.textScale); zoom = get(.zoom, d.zoom)
         autoUpdate = get(.autoUpdate, d.autoUpdate); setupDone = get(.setupDone, d.setupDone)
+        shortcut = get(.shortcut, d.shortcut)
         if !Config.textScales.contains(textScale) { textScale = 1 }
         if !zoom.isFinite || !(0.9...1.5).contains(zoom) { zoom = 1 }
     }
