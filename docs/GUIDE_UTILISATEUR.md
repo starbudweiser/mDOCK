@@ -2,7 +2,7 @@
 
 ## Installer
 
-1. Ouvrez mDOCK. Son icône apparaît dans la barre des menus, avec une bulle d'accueil.
+1. Téléchargez `mDOCK.zip` dans la [dernière version](https://github.com/starbudweiser/mDOCK/releases/latest), placez mDOCK dans le dossier Applications et ouvrez-le. Son icône apparaît dans la barre des menus, avec une bulle d'accueil.
 2. Cliquez sur **Autoriser**, puis activez mDOCK dans Réglages Système › Confidentialité et sécurité › Accessibilité. Si le Dock ne réagit pas dans les secondes qui suivent, ouvrez une fois la fenêtre de mDOCK.
 3. Cliquez sur un dossier d'applis dans le Dock.
 
@@ -63,6 +63,8 @@ Un clic avec ⌥, ⌘, ⌃ ou ⇧, un appui prolongé ou un clic droit gardent l
 ## Réglages
 
 Apparence claire, sombre ou automatique ; langue ; police très lisible ; taille du texte de 100 à 150 % ; taille de l'interface de 90 à 150 % (⌥ + et ⌥ −) ; effets d'animation ; ouverture au démarrage ; mises à jour.
+
+mDOCK cherche une nouvelle version une fois par jour et l'installe seul. Coupez « Installer les mises à jour automatiquement » pour décider vous-même.
 
 Les effets se coupent d'eux-mêmes si le Mac réduit les animations.
 

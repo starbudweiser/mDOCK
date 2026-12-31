@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Open mDOCK. Its icon appears in the menu bar with a welcome bubble.
+1. Download `mDOCK.zip` from the [latest release](https://github.com/starbudweiser/mDOCK/releases/latest), move mDOCK to your Applications folder and open it. Its icon appears in the menu bar with a welcome bubble.
 2. Click **Allow**, then turn mDOCK on in System Settings › Privacy & Security › Accessibility. If the Dock does not react within a few seconds, open the mDOCK window once.
 3. Click a folder of apps in the Dock.
 
@@ -63,6 +63,8 @@ A click with ⌥, ⌘, ⌃ or ⇧, a long press or a right-click keep Apple's be
 ## Settings
 
 Light, dark or automatic appearance; language; highly legible font; text size from 100 to 150%; interface size from 90 to 150% (⌥ + and ⌥ −); animation effects; open at login; updates.
+
+mDOCK looks for a new version once a day and installs it by itself. Turn off "Install updates automatically" to decide yourself.
 
 The effects turn themselves off when the Mac reduces motion.
 

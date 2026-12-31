@@ -12,6 +12,8 @@ The idea comes from [Docky](https://github.com/josejuanqm/docky). mDOCK is not a
 
 ## What it does
 
+![Drawers view: themes on the left, apps and what they do on the right](docs/img/drawers-en.png)
+
 Apple's Dock stays in place. When you click a folder of apps in it, mDOCK opens its own panel instead of the alphabetical grid.
 
 - **Drawers**: themes on the left, apps on the right with what each one is for. Used for folders with more than 24 apps.
@@ -25,7 +27,7 @@ mDOCK suggests a theme for each app from its category and the files it opens. Dr
 
 ## Install
 
-mDOCK needs macOS 14 or later. It is not published yet; build it from source (below).
+mDOCK needs macOS 14 or later. Download `mDOCK.zip` from the [latest release](https://github.com/starbudweiser/mDOCK/releases/latest), unzip it and move mDOCK to your Applications folder. The app is signed and notarized by Apple.
 
 At first launch it asks for the Accessibility permission, which lets it find the folders in the Dock and answer your click. It reads neither your windows nor what you type elsewhere.
 
@@ -34,6 +36,7 @@ At first launch it asks for the Accessibility permission, which lets it find the
 - A click with ⌥, ⌘, ⌃ or ⇧, a long press or a right-click keep Apple's own behavior.
 - Folders that macOS protects (Downloads, Documents, iCloud Drive, external disks) stay with Apple's Dock until you choose a view for them.
 - Quit mDOCK and the Dock works as before. mDOCK never changes its settings.
+- mDOCK checks GitHub once a day and installs new versions by itself. Turn this off in Settings, or use "Check for updates" in the menu bar icon menu.
 - Settings are in `~/Library/Application Support/mDOCK`.
 
 ## Build
@@ -54,6 +57,8 @@ mDOCK ouvre les dossiers du Dock rangés par thème. Le Dock d'Apple reste en pl
 - **Grille** : une simple grille pour les petits dossiers, sous-dossiers compris.
 
 Tapez un nom ou un usage pour chercher. Tenez un fichier au-dessus d'un dossier du Dock : seules les applis capables de l'ouvrir restent éclairées.
+
+Pour l'installer, téléchargez `mDOCK.zip` dans la [dernière version](https://github.com/starbudweiser/mDOCK/releases/latest) et placez mDOCK dans le dossier Applications. Il se met ensuite à jour seul, sauf si vous le coupez dans les réglages.
 
 Le guide complet est dans [docs/GUIDE_UTILISATEUR.md](docs/GUIDE_UTILISATEUR.md).
 
