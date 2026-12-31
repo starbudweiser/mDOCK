@@ -13,7 +13,7 @@ enum Sizes {
     static func measure() {
         let width = width * text, m = Model.shared
         func height<V: View>(_ v: V, _ w: CGFloat) -> CGFloat { NSHostingController(rootView: v.font(ui(13)).frame(width: w).fixedSize(horizontal: false, vertical: true)).sizeThatFits(in: NSSize(width: w, height: 4000)).height }
-        base = NSSize(width: width.rounded(), height: (52 + max(height(MainPage(m: m), width), height(SettingsSheet(m: m), 560 * text) + 24)).rounded(.up))
+        base = NSSize(width: width.rounded(), height: (52 + max(height(MainPage(m: m), width), m.showSettings ? height(SettingsSheet(m: m), 560 * text) + 26 : 0)).rounded(.up))
     }
 }
 
@@ -120,6 +120,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         m.shownZoom = InterfaceZoom.fitting(m.config.zoom, in: Sizes.area, base: Sizes.base)
         w.setContentSize(NSSize(width: 1, height: 1))     // `resize` ne fait que grandir : on repart du plus petit
         InterfaceZoom.resize(w, to: CGFloat(m.shownZoom), base: Sizes.base)
+    }
+    /// La fenêtre suit son contenu (dossiers lus, réglages ouverts ou fermés), coin haut gauche fixe.
+    func fit() {
+        guard let w = window, !w.styleMask.contains(.fullScreen) else { return }
+        Sizes.measure()
+        let z = CGFloat(Model.shared.shownZoom), size = NSSize(width: (Sizes.base.width * z).rounded(), height: (Sizes.base.height * z).rounded())
+        guard w.contentView?.frame.size != size else { return }
+        var f = w.frameRect(forContentRect: NSRect(origin: .zero, size: size)); f.origin = NSPoint(x: w.frame.minX, y: w.frame.maxY - f.height)
+        if let v = w.screen?.visibleFrame { f.origin.y = max(f.origin.y, v.minY) }
+        w.contentMinSize = size; w.setFrame(f, display: true); placeButtons()
     }
     func languageChanged() { NSApp.mainMenu = mainMenu() }
 

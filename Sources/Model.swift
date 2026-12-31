@@ -21,11 +21,11 @@ struct FolderRow: Identifiable, Equatable {
 final class Model: ObservableObject {
     static let shared = Model()
     @Published var config = Config() { didSet { if config != oldValue { changed(oldValue) } } }
-    @Published var showSettings = false
-    @Published var trusted = false
+    @Published var showSettings = false { didSet { if showSettings != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
+    @Published var trusted = false { didSet { if trusted != oldValue, !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
     @Published var atLogin = false
     @Published var shownZoom = 1.0
-    @Published private(set) var folders: [FolderRow] = []
+    @Published private(set) var folders: [FolderRow] = [] { didSet { if !preview { DispatchQueue.main.async { AppDelegate.shared?.fit() } } } }
     var usage = Usage()
     var lastTheme: [String: String] = [:]       // dernier tiroir ouvert, le temps de la session
     var preview = false                         // captures et essais : aucun effet sur le système
