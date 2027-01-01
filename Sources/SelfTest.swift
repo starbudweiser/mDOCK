@@ -204,7 +204,7 @@ enum Capture {
         let part = screen.split(separator: ":", maxSplits: 1).map(String.init), scale: CGFloat = CGFloat(env["MDOCK_SCALE"].flatMap(Double.init) ?? 2)
         if let kind = ViewKind(rawValue: part[0] == "all" ? "drawers" : part[0]) {
             let all = part[0] == "all", dir = all ? Board.allPath : folder ?? NSHomeDirectory() + "/Applications/Applications Personnelles", look = Look(dark: theme != "sand", zoom: CGFloat(c.zoom), text: CGFloat(c.textScale), scale: scale)
-            let b = Board(look: look, title: env["MDOCK_TITLE"] ?? (dir as NSString).lastPathComponent, path: dir, items: (all ? Catalog.shared.allApps(c) : Catalog.shared.items(in: dir, c)).filter { !hidden.contains($0.key) }, kind: kind, room: CGSize(width: 3420, height: 1300), running: m.running, seen: nil, theme: env["MDOCK_THEME"], canGoBack: false, views: all ? [] : ViewKind.themed)
+            let b = Board(look: look, title: env["MDOCK_TITLE"] ?? (dir as NSString).lastPathComponent, path: dir, items: (all ? Catalog.shared.allApps(c, roots: env["MDOCK_ROOTS"].map { $0.split(separator: ":").map(String.init) } ?? ["/Applications", "/System/Applications", NSHomeDirectory() + "/Applications"]) : Catalog.shared.items(in: dir, c)).filter { !hidden.contains($0.key) && !hidden.contains($0.name) }, kind: kind, room: CGSize(width: 3420, height: 1300), running: m.running, seen: nil, theme: env["MDOCK_THEME"], canGoBack: false, views: all ? [] : ViewKind.themed)
             if part.count > 1 { b.setQuery(part[1]) }
             let margin: CGFloat = 30, size = CGSize(width: b.card.frame.width + 2 * margin, height: b.card.frame.height + 2 * margin)
             b.frame = CGRect(origin: .zero, size: size); b.card.setFrameOrigin(CGPoint(x: margin, y: margin))

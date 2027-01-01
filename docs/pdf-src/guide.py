@@ -29,6 +29,12 @@ d.add(title(Q, ("Le panneau", "The panel")) +
              ("Survolez un thème pour ouvrir son tiroir. Glissez-le pour changer l'ordre.", "Point at a theme to open its drawer. Drag it to change the order."),
              ("Un clic ouvre l'appli, ⌘ clic la montre dans le Finder. Un point vert : elle est déjà ouverte.", "A click opens the app, ⌘-click shows it in the Finder. A green dot: already running."),
              ("Le pied décrit l'appli survolée ou compte les résultats.", "The footer describes the app under the pointer or counts the results.")]), Q)
+d.add(title(Q, ("Toutes les applis", "All apps")) +
+      shot("all", ("Les thèmes à gauche, la grille à droite.", "Themes on the left, the grid on the right.")) +
+      text("Appuyez sur ⌥⌘A depuis n'importe où, ou passez par le menu de l'icône. Tapez pour chercher, utilisez les flèches, Entrée pour ouvrir, Échap pour fermer. ⇥ passe au thème suivant.",
+           "Press ⌥⌘A from anywhere, or use the menu bar icon. Type to search, move with the arrows, Return to open, Esc to close. ⇥ goes to the next theme.") +
+      note(("Le raccourci se change dans les réglages : ⌥⌘A, ⌃⌥Espace, F4 ou aucun.",
+            "Change the shortcut in Settings: ⌥⌘A, ⌃⌥Space, F4 or none.")), Q)
 d.add(title(Q, ("Au clavier", "With the keyboard")) +
       table((["Touche", "Effet"], ["Key", "Effect"]),
             [(["↑ ↓", "appli suivante ou précédente"], ["↑ ↓", "next or previous app"]),

@@ -16,6 +16,11 @@ d.add(title(P, ("Le Dock reste, ses dossiers changent", "The Dock stays, its fol
       text("mDOCK ne remplace pas le Dock d'Apple. Il répond au clic sur un dossier d'applis et ouvre son panneau à la place de la grille. Quittez mDOCK, et le Dock se comporte comme avant.",
            "mDOCK does not replace Apple's Dock. It answers the click on a folder of apps and opens its panel instead of the grid. Quit mDOCK, and the Dock behaves as before."), P)
 
+d.add(title(P, ("Toutes les applis", "All apps")) +
+      shot("all", ("⌥⌘A, depuis n'importe où.", "⌥⌘A, from anywhere.")) +
+      text("Un second panneau réunit toutes les applis du Mac, rangées par thème, avec la même recherche. Le raccourci se change dans les réglages.",
+           "A second panel gathers every app on the Mac, sorted by theme, with the same search. The shortcut can be changed in Settings."), P)
+
 V = ("Les vues", "Views")
 d.opener("2", ("Trois façons de voir", "Three ways to look"),
          ("Chaque dossier retient la sienne.", "Each folder remembers its own."), "views.jpg", V, right=True)
@@ -34,10 +39,10 @@ B = ("En bref", "At a glance")
 d.opener("3", B, ("La fiche technique, et ce que mDOCK ne fait pas.", "Technical details, and what mDOCK does not do."), "brief.jpg", B)
 d.add(title(B, ("Fiche technique", "Technical details")) +
       table((["Sujet", "Détail"], ["Topic", "Detail"]),
-            [(["Version", "1.0.2 · licence MIT"], ["Version", "1.0.2 · MIT license"]),
+            [(["Version", "1.1.0 · licence MIT"], ["Version", "1.1.0 · MIT license"]),
              (["Système", "macOS 14 ou plus récent"], ["System", "macOS 14 or later"]),
              (["Autorisation", "contrôle du Mac, pour repérer les dossiers du Dock et répondre au clic"], ["Permission", "control of the Mac, to find the Dock folders and answer the click"]),
-             (["Mesuré sur un Mac Apple Silicon", "processeur à 0,0 % au repos, 28 Mo de mémoire, panneau prêt en 30 à 60 ms"], ["Measured on an Apple Silicon Mac", "0.0% processor at rest, 28 MB of memory, panel ready in 30 to 60 ms"]),
+             (["Mesuré sur un Mac Apple Silicon", "processeur à 0,0 % au repos, 47 Mo de mémoire au plus, panneau d'un dossier prêt en 30 à 60 ms, « Toutes les applis » en 80 à 150 ms"], ["Measured on an Apple Silicon Mac", "0.0% processor at rest, 47 MB of memory at most, folder panel ready in 30 to 60 ms, All apps in 80 to 150 ms"]),
              (["Langues", "français, anglais, espagnol, italien"], ["Languages", "French, English, Spanish, Italian"]),
              (["Lecture", "police très lisible, texte jusqu'à 150 %, interface de 90 à 150 %"], ["Reading", "highly legible font, text up to 150%, interface 90 to 150%"])]) +
       h3(("Ce que mDOCK ne fait pas", "What mDOCK does not do")) +
@@ -53,4 +58,4 @@ d.add(title(L, ("Libre et gratuit", "Free and open source")) +
            ["mDOCK is released under the <b>MIT license</b>, as is and without warranty. The idea comes from <b>Docky</b> by Jose Quintero; mDOCK is not affiliated with its author and uses none of its code or images."], tags=True) +
       note(("<b>♥ Soutenir le projet</b> : entièrement facultatif, aucune fonction bloquée. Lien dans la fenêtre « À propos » : github.com/sponsors/starbudweiser.",
             "<b>♥ Support the project</b>: optional, no feature locked. Link in the “About” window: github.com/sponsors/starbudweiser.")) +
-      stats([("4", ("vues", "views")), ("14", ("thèmes de départ", "built-in themes")), ("4", ("langues", "languages")), ("1.0.2", ("version décrite ici", "version described here"))]), L)
+      stats([("4", ("vues", "views")), ("14", ("thèmes de départ", "built-in themes")), ("4", ("langues", "languages")), ("1.1.0", ("version décrite ici", "version described here"))]), L)
